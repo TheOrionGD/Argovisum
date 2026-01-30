@@ -2,6 +2,8 @@
 
 **Augmented Reality Algorithm Visualizer**
 
+DEVELOPED BY XR CLUB
+
 ARgorithm is an educational augmented reality (AR) application designed to visualize **data structures and sorting algorithms in 3D space**. By projecting algorithm execution into the user’s physical environment, ARgorithm transforms abstract computational steps into intuitive, interactive visual experiences.
 
 ---
@@ -9,10 +11,12 @@ ARgorithm is an educational augmented reality (AR) application designed to visua
 ## 👥 Team
 
 **Project Title:** ARgorithm – Augmented Reality Algorithm Visualizer
+
 **Project Start Date:** 11 August 2025
+
 **Platform:** Unity 3D (C#), AR.js (WebAR optional)
 
-### Core Team Members
+### ARX Core Team Members
 
 * **Godfrey T R** – Project Lead
 * **Nandini** – UI/UX & Algorithm Strategy
