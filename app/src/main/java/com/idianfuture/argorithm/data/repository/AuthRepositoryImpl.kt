@@ -76,10 +76,10 @@ class AuthRepositoryImpl @Inject constructor(
             id = entity.id,
             username = entity.username,
             email = entity.email,
-            enrolledDomains = entity.enrolledDomains.split(",").filter { it.isNotEmpty() },
-            totalXp = entity.totalXp,
-            studyTimeMinutes = entity.studyTimeMinutes,
-            level = entity.level
+            level = entity.level,
+            xp = entity.totalXp,
+            streakDays = 0,
+            enrolledDomains = entity.enrolledDomains.split(",").filter { it.isNotEmpty() }
         )
     }
 }

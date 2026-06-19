@@ -214,8 +214,7 @@ fun AppNavigation(navController: NavHostController) {
                 route = Route.QuizFeedback.route,
                 arguments = listOf(navArgument("algorithmId") { type = NavType.StringType; defaultValue = "quick_sort" })
             ) { backStackEntry ->
-                val algorithmId = backStackEntry.arguments?.getString("algorithmId")
-                QuizFeedbackScreen(navController, algorithmId)
+                QuizFeedbackScreen(navController)
             }
         }
     }

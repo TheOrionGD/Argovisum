@@ -14,13 +14,11 @@ class LeaderboardRepositoryImpl @Inject constructor(
             val dtoList = leaderboardApiService.getLeaderboard(timeRange, domain)
             dtoList.mapIndexed { index, dto ->
                 LeaderboardEntry(
-                    id = dto.userId,
                     rank = index + 1,
                     username = dto.username,
                     xp = dto.xp,
-                    badgesCount = dto.badgesCount,
-                    studyTimeMinutes = dto.studyTimeMinutes,
-                    isCurrentUser = false // This could be determined if we pass currentUserId
+                    studyDurationMinutes = dto.studyTimeMinutes,
+                    avatarEmoji = "👨‍💻"
                 )
             }
         } catch (e: Exception) {

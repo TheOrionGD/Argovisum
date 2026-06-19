@@ -23,7 +23,6 @@ class ProfileRepositoryImpl @Inject constructor(
                     id = dto.id,
                     name = dto.name,
                     description = dto.description,
-                    imageUrl = dto.imageUrl,
                     tier = dto.tier,
                     earnedDate = dto.earnedDate
                 )

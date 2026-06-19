@@ -9,7 +9,8 @@ data class AlgorithmDto(
     val category: String,
     val timeComplexity: ComplexityDto,
     val spaceComplexity: String,
-    val useCases: List<String>
+    val useCases: List<String>,
+    val difficulty: String?
 )
 
 data class ComplexityDto(

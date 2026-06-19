@@ -14,14 +14,18 @@ class AlgorithmRepositoryImpl @Inject constructor(
         return try {
             val dtoList = algorithmApiService.getAlgorithms()
             dtoList.map { dto ->
+                val mockAlgo = MockAlgorithmRepository().getAlgorithms().find { it.id == dto.id }
                 Algorithm(
                     id = dto.id,
                     name = dto.name,
-                    description = dto.description,
                     category = dto.category,
-                    timeComplexity = dto.timeComplexity.average, // Simplifying mapping
+                    timeComplexityWorst = dto.timeComplexity.worst,
+                    timeComplexityAverage = dto.timeComplexity.average,
+                    timeComplexityBest = dto.timeComplexity.best,
                     spaceComplexity = dto.spaceComplexity,
-                    useCases = dto.useCases
+                    description = dto.description,
+                    codeTemplate = mockAlgo?.codeTemplate ?: "",
+                    difficulty = dto.difficulty ?: mockAlgo?.difficulty ?: "Easy"
                 )
             }
         } catch (e: Exception) {
@@ -33,14 +37,18 @@ class AlgorithmRepositoryImpl @Inject constructor(
     override suspend fun getAlgorithmById(id: String): Algorithm? {
         return try {
             val dto = algorithmApiService.getAlgorithmById(id)
+            val mockAlgo = MockAlgorithmRepository().getAlgorithms().find { it.id == dto.id }
             Algorithm(
                 id = dto.id,
                 name = dto.name,
-                description = dto.description,
                 category = dto.category,
-                timeComplexity = dto.timeComplexity.average,
+                timeComplexityWorst = dto.timeComplexity.worst,
+                timeComplexityAverage = dto.timeComplexity.average,
+                timeComplexityBest = dto.timeComplexity.best,
                 spaceComplexity = dto.spaceComplexity,
-                useCases = dto.useCases
+                description = dto.description,
+                codeTemplate = mockAlgo?.codeTemplate ?: "",
+                difficulty = dto.difficulty ?: mockAlgo?.difficulty ?: "Easy"
             )
         } catch (e: Exception) {
             MockAlgorithmRepository().getAlgorithmById(id)
