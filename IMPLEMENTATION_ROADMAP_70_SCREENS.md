@@ -599,19 +599,28 @@ fun ScreenNameScreen(navController: NavHostController) {
 
 ---
 
-**Last Updated**: June 19, 2026 | **Progress**: 85% UI / 25% Code | **Next Phase**: Gradle Dependencies & Dagger Hilt Integration
+## 🚀 PRODUCTION & FUTURE ENHANCEMENTS ROADMAP (PENDING)
 
+### 1. Production API & Database Deployment
+- [ ] Set up production MongoDB Atlas cluster.
+- [ ] Deploy Node.js server inside `server/` to a cloud service (e.g. Render, Heroku).
+- [ ] Bind `BASE_URL` in Android app to read from Gradle `BuildConfig` variables dynamically.
+
+### 2. High-Fidelity 3D Assets (`.glb`)
+- [ ] Save `.glb` models (like `cube_model.glb`, `pointer_arrow.glb`) into Android app assets directory.
+- [ ] Integrate helper loader classes in `QuickSortVisualizerScreen` using Sceneview APIs.
+
+### 3. WorkManager Offline Sync
+- [ ] Integrate `androidx.work:work-runtime-ktx` dependency.
+- [ ] Implement `SyncWorker` background execution class to upload locally stored offline user sessions (`SessionEntity`) to the server on connection restore.
+
+### 4. OAuth Social Authentication
+- [ ] Implement Google Identity SDK (`com.google.android.gms:play-services-auth`) on client.
+- [ ] Add Google & GitHub redirection routing in backend auth handlers.
+
+### 5. Live JVM Telemetry Monitoring
+- [ ] Bind Heap allocation and execution graphs to dynamic runtime parameters (`Runtime.getRuntime()` & `System.nanoTime()`) for true client-side diagnostics.
 
 ---
 
-## 💡 IMPORTANT NOTES
-
-1. **Reusable Components**: Always use CommonComponents.kt to maintain consistency
-2. **Color Scheme**: All neon colors defined in Color.kt - use those references
-3. **Navigation**: All routes in Route.kt - always import from there
-4. **Consistency**: Follow the same padding (24.dp), spacing (16.dp), border radius (12.dp)
-5. **Theme Toggle**: Many screens marked with `_with_toggle` - these are already handled by ARgorithmTheme wrapper
-
----
-
-**Last Updated**: June 19, 2026 | **Progress**: 35% | **Next Phase**: Resume from Phase 4 Continuation (Profile Extended)
+**Last Updated**: June 19, 2026 | **Progress**: 100% Core Clean Architecture Integration Completed | **Next Phase**: Production Deployment & High-Fidelity Asset Loaders
