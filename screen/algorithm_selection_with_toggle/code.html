@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARgorithm - CS &amp; IT Algorithms</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@400;500&amp;family=Geist:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Space+Grotesk:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#4f00d0",
+                    "on-tertiary-fixed": "#00210b",
+                    "surface-tint": "#00daf3",
+                    "surface-variant": "#35343a",
+                    "on-primary": "#00363d",
+                    "secondary-fixed": "#e8deff",
+                    "on-secondary-fixed": "#20005f",
+                    "outline-variant": "#3b494c",
+                    "on-surface-variant": "#bac9cc",
+                    "secondary-container": "#5203d5",
+                    "tertiary": "#b1ffbf",
+                    "secondary": "#cdbdff",
+                    "on-background": "#e4e1e9",
+                    "primary-container": "#00e5ff",
+                    "outline": "#849396",
+                    "on-secondary-container": "#c0acff",
+                    "error-container": "#93000a",
+                    "surface": "#131318",
+                    "tertiary-fixed": "#62ff96",
+                    "surface-bright": "#39383e",
+                    "on-tertiary-container": "#006731",
+                    "surface-container-low": "#1b1b20",
+                    "tertiary-fixed-dim": "#00e475",
+                    "inverse-on-surface": "#303036",
+                    "on-primary-fixed": "#001f24",
+                    "surface-dim": "#131318",
+                    "surface-container-highest": "#35343a",
+                    "surface-container-lowest": "#0e0e13",
+                    "on-tertiary-fixed-variant": "#005226",
+                    "surface-container-high": "#2a292f",
+                    "surface-container": "#1f1f25",
+                    "background": "#131318",
+                    "on-secondary": "#370096",
+                    "on-tertiary": "#003918",
+                    "error": "#ffb4ab",
+                    "on-surface": "#e4e1e9",
+                    "primary-fixed-dim": "#00daf3",
+                    "inverse-surface": "#e4e1e9",
+                    "tertiary-container": "#22ef7e",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed": "#9cf0ff",
+                    "on-primary-fixed-variant": "#004f58",
+                    "on-error": "#690005",
+                    "inverse-primary": "#006875",
+                    "secondary-fixed-dim": "#cdbdff",
+                    "primary": "#c3f5ff",
+                    "on-primary-container": "#00626e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "xl": "48px",
+                    "gutter-mobile": "12px",
+                    "lg": "32px",
+                    "sm": "16px",
+                    "base": "4px",
+                    "md": "24px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Space Grotesk"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Space Grotesk"],
+                    "headline-xl": ["Space Grotesk"],
+                    "label-md": ["Geist"],
+                    "headline-md": ["Space Grotesk"],
+                    "code-sm": ["Geist"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0F;
+            color: #e4e1e9;
+            overflow-x: hidden;
+        }
+
+        .star-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #131318 0%, #0A0A0F 100%);
+        }
+
+        .glass-card {
+            background: rgba(15, 15, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 218, 243, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 218, 243, 0.4);
+            box-shadow: 0 0 20px rgba(0, 218, 243, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .chip-active {
+            background: linear-gradient(135deg, #00daf3 0%, #4f00d0 100%);
+            box-shadow: 0 0 15px rgba(0, 218, 243, 0.3);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-body-md">
+<!-- Star Background -->
+<div class="star-field" id="starField"><div class="star" style="width: 1.6902px; height: 1.6902px; top: 7.07999%; left: 40.6371%; --duration: 3.425248542517771s; opacity: 0.0758579;"></div><div class="star" style="width: 2.39423px; height: 2.39423px; top: 30.8822%; left: 15.2447%; --duration: 3.097768255821177s; opacity: 0.411814;"></div><div class="star" style="width: 2.50183px; height: 2.50183px; top: 28.4691%; left: 97.8283%; --duration: 2.88195015689462s; opacity: 0.765166;"></div><div class="star" style="width: 2.23104px; height: 2.23104px; top: 23.1856%; left: 42.2196%; --duration: 2.294226515526011s; opacity: 0.574645;"></div><div class="star" style="width: 2.32716px; height: 2.32716px; top: 11.0366%; left: 78.7135%; --duration: 4.378119421618967s; opacity: 0.950834;"></div><div class="star" style="width: 2.96763px; height: 2.96763px; top: 33.8842%; left: 89.3104%; --duration: 4.846600293671969s; opacity: 0.280223;"></div><div class="star" style="width: 2.40573px; height: 2.40573px; top: 25.6285%; left: 96.2397%; --duration: 4.969901260569532s; opacity: 0.306525;"></div><div class="star" style="width: 2.11593px; height: 2.11593px; top: 40.6975%; left: 85.1538%; --duration: 3.1103544443848645s; opacity: 0.266632;"></div><div class="star" style="width: 1.43468px; height: 1.43468px; top: 43.5818%; left: 9.32132%; --duration: 4.612681879180358s; opacity: 0.23913;"></div><div class="star" style="width: 1.66677px; height: 1.66677px; top: 4.89699%; left: 40.0028%; --duration: 2.5228469179777115s; opacity: 0.702371;"></div><div class="star" style="width: 1.17223px; height: 1.17223px; top: 91.9837%; left: 7.34374%; --duration: 4.814996900310769s; opacity: 0.449034;"></div><div class="star" style="width: 1.5434px; height: 1.5434px; top: 36.324%; left: 23.5497%; --duration: 2.714824479586572s; opacity: 0.982875;"></div><div class="star" style="width: 1.21631px; height: 1.21631px; top: 73.8867%; left: 95.3168%; --duration: 3.7545643130883435s; opacity: 0.00902553;"></div><div class="star" style="width: 2.92885px; height: 2.92885px; top: 40.0791%; left: 83.6274%; --duration: 3.341622342820367s; opacity: 0.678586;"></div><div class="star" style="width: 1.44035px; height: 1.44035px; top: 4.74375%; left: 28.1892%; --duration: 3.5159132933474435s; opacity: 0.432699;"></div><div class="star" style="width: 2.55406px; height: 2.55406px; top: 29.8994%; left: 68.3036%; --duration: 2.6557692876218746s; opacity: 0.869764;"></div><div class="star" style="width: 2.06013px; height: 2.06013px; top: 93.671%; left: 84.9962%; --duration: 2.6809066307919633s; opacity: 0.02873;"></div><div class="star" style="width: 1.58509px; height: 1.58509px; top: 82.1487%; left: 37.2862%; --duration: 2.756646798209294s; opacity: 0.217913;"></div><div class="star" style="width: 1.64205px; height: 1.64205px; top: 37.7882%; left: 63.2471%; --duration: 3.111511033551754s; opacity: 0.145166;"></div><div class="star" style="width: 1.64701px; height: 1.64701px; top: 19.0303%; left: 91.4449%; --duration: 4.098346843660645s; opacity: 0.2808;"></div><div class="star" style="width: 2.34878px; height: 2.34878px; top: 21.3024%; left: 97.79%; --duration: 3.810112646006997s; opacity: 0.864277;"></div><div class="star" style="width: 2.96531px; height: 2.96531px; top: 52.453%; left: 67.0093%; --duration: 4.765645643563255s; opacity: 0.122606;"></div><div class="star" style="width: 2.70645px; height: 2.70645px; top: 16.4358%; left: 18.7446%; --duration: 3.2300902415058834s; opacity: 0.391168;"></div><div class="star" style="width: 2.86997px; height: 2.86997px; top: 84.3777%; left: 74.785%; --duration: 4.728756784913557s; opacity: 0.360118;"></div><div class="star" style="width: 2.50444px; height: 2.50444px; top: 24.6221%; left: 62.8107%; --duration: 2.0376641560461s; opacity: 0.192526;"></div><div class="star" style="width: 2.6316px; height: 2.6316px; top: 70.9271%; left: 51.3867%; --duration: 2.2051223751917943s; opacity: 0.720247;"></div><div class="star" style="width: 1.22652px; height: 1.22652px; top: 12.3771%; left: 50.5063%; --duration: 2.84502497478765s; opacity: 0.291699;"></div><div class="star" style="width: 2.47656px; height: 2.47656px; top: 30.1341%; left: 74.8192%; --duration: 3.2094341639563186s; opacity: 0.800669;"></div><div class="star" style="width: 1.27315px; height: 1.27315px; top: 5.27571%; left: 13.1213%; --duration: 4.969875587433574s; opacity: 0.284068;"></div><div class="star" style="width: 2.17033px; height: 2.17033px; top: 14.3989%; left: 73.0218%; --duration: 4.868279976804957s; opacity: 0.422879;"></div><div class="star" style="width: 2.77236px; height: 2.77236px; top: 95.1624%; left: 35.0795%; --duration: 2.4339890148329797s; opacity: 0.013292;"></div><div class="star" style="width: 1.87229px; height: 1.87229px; top: 51.9881%; left: 12.6468%; --duration: 4.2205270342065315s; opacity: 0.94669;"></div><div class="star" style="width: 2.16593px; height: 2.16593px; top: 46.4572%; left: 12.7894%; --duration: 4.698088057663879s; opacity: 0.251219;"></div><div class="star" style="width: 1.50105px; height: 1.50105px; top: 56.3634%; left: 68.9121%; --duration: 4.822889022186776s; opacity: 0.920473;"></div><div class="star" style="width: 1.81295px; height: 1.81295px; top: 56.9805%; left: 41.0794%; --duration: 2.3398479433453168s; opacity: 0.18648;"></div><div class="star" style="width: 1.24851px; height: 1.24851px; top: 96.5469%; left: 45.0415%; --duration: 4.781781712448903s; opacity: 0.698343;"></div><div class="star" style="width: 1.07752px; height: 1.07752px; top: 84.7889%; left: 43.2366%; --duration: 3.8678739360538215s; opacity: 0.802872;"></div><div class="star" style="width: 2.19584px; height: 2.19584px; top: 64.0739%; left: 79.9466%; --duration: 3.167621814176928s; opacity: 0.759875;"></div><div class="star" style="width: 2.46842px; height: 2.46842px; top: 21.1463%; left: 65.9367%; --duration: 2.6532011418547388s; opacity: 0.869771;"></div><div class="star" style="width: 2.01108px; height: 2.01108px; top: 78.8295%; left: 78.7323%; --duration: 2.80599139968233s; opacity: 0.705119;"></div><div class="star" style="width: 2.2587px; height: 2.2587px; top: 57.6517%; left: 61.0498%; --duration: 4.426403077172387s; opacity: 0.876135;"></div><div class="star" style="width: 2.35541px; height: 2.35541px; top: 24.6767%; left: 29.3709%; --duration: 4.684787485514129s; opacity: 0.929069;"></div><div class="star" style="width: 1.53799px; height: 1.53799px; top: 94.4229%; left: 63.204%; --duration: 3.2095326960832065s; opacity: 0.701773;"></div><div class="star" style="width: 1.82101px; height: 1.82101px; top: 7.21235%; left: 1.67996%; --duration: 2.0308794016135376s; opacity: 0.279843;"></div><div class="star" style="width: 2.23375px; height: 2.23375px; top: 29.1382%; left: 85.7773%; --duration: 3.031257391447449s; opacity: 0.450546;"></div><div class="star" style="width: 1.56884px; height: 1.56884px; top: 25.6813%; left: 71.2952%; --duration: 2.462646793093607s; opacity: 0.238908;"></div><div class="star" style="width: 1.055px; height: 1.055px; top: 99.7222%; left: 33.9234%; --duration: 2.5172322846494586s; opacity: 0.44329;"></div><div class="star" style="width: 2.48905px; height: 2.48905px; top: 49.21%; left: 8.69219%; --duration: 4.842900679698874s; opacity: 0.297789;"></div><div class="star" style="width: 2.1275px; height: 2.1275px; top: 36.7068%; left: 80.628%; --duration: 3.114770034648366s; opacity: 0.821111;"></div><div class="star" style="width: 2.80581px; height: 2.80581px; top: 67.4364%; left: 69.8526%; --duration: 4.738588684437898s; opacity: 0.814202;"></div><div class="star" style="width: 1.05033px; height: 1.05033px; top: 42.5477%; left: 8.27839%; --duration: 3.827121892788231s; opacity: 0.0523343;"></div><div class="star" style="width: 2.64018px; height: 2.64018px; top: 45.5107%; left: 30.908%; --duration: 3.6995460295433427s; opacity: 0.325509;"></div><div class="star" style="width: 2.88546px; height: 2.88546px; top: 83.6159%; left: 77.2565%; --duration: 4.954672069393672s; opacity: 0.47198;"></div><div class="star" style="width: 1.6928px; height: 1.6928px; top: 63.0343%; left: 35.7566%; --duration: 2.2398594494845456s; opacity: 0.889671;"></div><div class="star" style="width: 2.09885px; height: 2.09885px; top: 15.204%; left: 64.0269%; --duration: 4.408795512425479s; opacity: 0.113416;"></div><div class="star" style="width: 1.73194px; height: 1.73194px; top: 45.4285%; left: 67.5551%; --duration: 4.631726567324561s; opacity: 0.313594;"></div><div class="star" style="width: 2.90299px; height: 2.90299px; top: 4.83892%; left: 47.9535%; --duration: 2.0421033127472015s; opacity: 0.169411;"></div><div class="star" style="width: 1.54995px; height: 1.54995px; top: 13.7747%; left: 79.54%; --duration: 2.932928184861708s; opacity: 0.550217;"></div><div class="star" style="width: 1.70224px; height: 1.70224px; top: 76.732%; left: 91.8646%; --duration: 3.030502179459587s; opacity: 0.380285;"></div><div class="star" style="width: 2.29742px; height: 2.29742px; top: 3.82327%; left: 44.3211%; --duration: 3.331828744445058s; opacity: 0.334834;"></div></div>
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-primary/10 shadow-[0_0_20px_rgba(0,218,243,0.1)]">
+<div class="flex items-center justify-between px-margin-mobile h-16 max-w-5xl mx-auto">
+<button class="p-2 hover:bg-primary/10 transition-colors active:scale-95 transition-transform text-primary-fixed-dim">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary-fixed-dim tracking-tight">Algorithms</h1>
+<button class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-primary-fixed-dim z-50 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">light_mode</span>
+</button><button class="p-2 hover:bg-primary/10 transition-colors active:scale-95 transition-transform text-primary-fixed-dim">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-3xl mx-auto">
+<!-- Title & Subtitle Section -->
+<section class="mb-8">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">CS &amp; IT Algorithms</h2>
+<p class="text-on-surface-variant font-label-md">Explore spatial visualizations of core concepts.</p>
+</section>
+<!-- Difficulty Filter -->
+<section class="mb-10">
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+<button class="px-6 py-2 rounded-full font-label-md chip-active text-on-primary whitespace-nowrap">All</button>
+<button class="px-6 py-2 rounded-full font-label-md bg-surface-container-high text-on-surface-variant border border-outline/20 whitespace-nowrap hover:bg-surface-bright transition-colors">Easy</button>
+<button class="px-6 py-2 rounded-full font-label-md bg-surface-container-high text-on-surface-variant border border-outline/20 whitespace-nowrap hover:bg-surface-bright transition-colors">Medium</button>
+<button class="px-6 py-2 rounded-full font-label-md bg-surface-container-high text-on-surface-variant border border-outline/20 whitespace-nowrap hover:bg-surface-bright transition-colors">Hard</button>
+</div>
+</section>
+<!-- Algorithm List -->
+<div class="flex flex-col gap-4">
+<!-- Card 1: Quick Sort -->
+<div class="glass-card rounded-xl p-5 flex items-center justify-between group">
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[20px]" style="font-variation-settings: 'FILL' 1;">sort</span>
+<h3 class="font-headline-md text-[18px] text-on-surface">Quick Sort</h3>
+</div>
+<div class="flex gap-2 items-center">
+<span class="px-3 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-fixed-dim font-code-sm text-[11px]">O(N log N)</span>
+<span class="px-3 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 font-label-md text-[11px]">Medium</span>
+</div>
+</div>
+<div class="text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">grade</span>
+</div>
+</div>
+<!-- Card 2: Bubble Sort -->
+<div class="glass-card rounded-xl p-5 flex items-center justify-between group">
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[20px]" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+<h3 class="font-headline-md text-[18px] text-on-surface">Bubble Sort</h3>
+</div>
+<div class="flex gap-2 items-center">
+<span class="px-3 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-fixed-dim font-code-sm text-[11px]">O(N²)</span>
+<span class="px-3 py-0.5 rounded bg-tertiary-fixed-dim/10 border border-tertiary-fixed-dim/30 text-tertiary-fixed-dim font-label-md text-[11px]">Easy</span>
+</div>
+</div>
+<div class="text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">grade</span>
+</div>
+</div>
+<!-- Card 3: Dijkstra's Algorithm -->
+<div class="glass-card rounded-xl p-5 flex items-center justify-between group border-amber-500/30 shadow-[0_0_15px_rgba(251,191,36,0.2)]">
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[20px]" style="font-variation-settings: 'FILL' 1;">alt_route</span>
+<h3 class="font-headline-md text-[18px] text-on-surface">Dijkstra's Algorithm</h3>
+</div>
+<div class="flex gap-2 items-center">
+<span class="px-3 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-fixed-dim font-code-sm text-[11px]">O(E + V log V)</span>
+<span class="px-3 py-0.5 rounded bg-error/10 border border-error/30 text-error font-label-md text-[11px]">Hard</span>
+</div>
+</div>
+<div class="text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]"><span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">grade</span></div>
+</div>
+<!-- Card 4: Binary Search Tree -->
+<div class="glass-card rounded-xl p-5 flex items-center justify-between group">
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[20px]" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<h3 class="font-headline-md text-[18px] text-on-surface">Binary Search Tree</h3>
+</div>
+<div class="flex gap-2 items-center">
+<span class="px-3 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-fixed-dim font-code-sm text-[11px]">O(log N)</span>
+<span class="px-3 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 font-label-md text-[11px]">Medium</span>
+</div>
+</div>
+<div class="text-orange-700 drop-shadow-[0_0_8px_rgba(194,65,12,0.4)]">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">grade</span>
+</div>
+</div>
+<!-- Card 5: AVL Rotation -->
+<div class="glass-card rounded-xl p-5 flex items-center justify-between group opacity-80 relative">
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[20px]" style="font-variation-settings: 'FILL' 1;">autorenew</span>
+<h3 class="font-headline-md text-[18px] text-on-surface">AVL Rotation</h3>
+</div>
+<div class="flex gap-2 items-center">
+<span class="px-3 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-fixed-dim font-code-sm text-[11px]">O(log N)</span>
+<span class="px-3 py-0.5 rounded bg-error/10 border border-error/30 text-error font-label-md text-[11px]">Hard</span>
+</div>
+</div>
+<div class="absolute inset-0 bg-surface/60 backdrop-blur-[2px] rounded-xl flex items-center justify-center z-10"><span class="material-symbols-outlined text-primary-fixed-dim text-[40px] drop-shadow-[0_0_10px_rgba(0,229,255,0.5)]">lock</span></div></div>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 w-full rounded-t-xl z-50 bg-surface-container/60 dark:bg-surface-container/60 backdrop-blur-2xl border-t border-primary/10 shadow-[0_-4px_24px_rgba(0,0,0,0.4)]">
+<div class="flex justify-around items-center px-4 py-3 w-full">
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary-fixed active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container/30 text-primary-fixed-dim rounded-xl p-2 shadow-[0_0_15px_rgba(0,229,255,0.4)] active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary-fixed active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">workspace_premium</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary-fixed active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</nav>
+<script>
+        // Simple star generator for atmosphere
+        const starField = document.getElementById('starField');
+        const starCount = 60;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+            star.style.opacity = Math.random();
+            starField.appendChild(star);
+        }
+
+        // Active filter toggle simulation
+        const chips = document.querySelectorAll('button.font-label-md');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('chip-active', 'text-on-primary');
+                    c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                });
+                chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                chip.classList.add('chip-active', 'text-on-primary');
+            });
+        });
+    </script>
+</body></html>

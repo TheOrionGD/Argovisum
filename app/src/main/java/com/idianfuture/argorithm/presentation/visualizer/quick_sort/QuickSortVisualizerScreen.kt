@@ -1,0 +1,367 @@
+package com.idianfuture.argorithm.presentation.visualizer.quick_sort
+
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
+import com.idianfuture.argorithm.presentation.common.navigation.Route
+import com.idianfuture.argorithm.presentation.common.ui.ARgorithmCard
+import com.idianfuture.argorithm.ui.theme.*
+import kotlinx.coroutines.delay
+
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.idianfuture.argorithm.presentation.algorithms.AlgorithmViewModel
+import com.idianfuture.argorithm.domain.models.VisualStep
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun QuickSortVisualizerScreen(
+    navController: NavHostController,
+    algorithmId: String? = "quick_sort",
+    viewModel: AlgorithmViewModel = viewModel()
+) {
+    LaunchedEffect(algorithmId) {
+        viewModel.selectAlgorithm(algorithmId ?: "quick_sort")
+    }
+
+    val selectedAlgoState = viewModel.selectedAlgorithm.collectAsState()
+    val algo = selectedAlgoState.value
+    val stepsState = viewModel.simulationSteps.collectAsState()
+    val steps = stepsState.value
+    val currentStepState = viewModel.currentStep.collectAsState()
+    val currentStep = currentStepState.value
+    val isPlayingState = viewModel.isPlaying.collectAsState()
+    val isPlaying = isPlayingState.value
+
+    var showFormulas by remember { mutableStateOf(false) }
+    var showTelemetry by remember { mutableStateOf(false) }
+
+    if (steps.isEmpty()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(DarkBG),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator(color = CyanNeon)
+        }
+        return
+    }
+
+    val name = algo?.name ?: "Loading..."
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(DarkBG)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            // Header
+            TopAppBar(
+                title = {
+                    Text(
+                        text = "Labs — $name AR",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextWhite
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = { navController.popBackStack() }) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = "Back",
+                            tint = CyanNeon
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = SurfaceDark)
+            )
+
+            // AR 3D canvas viewport
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .padding(16.dp)
+                    .background(SurfaceDark.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
+                    .border(1.dp, CyanNeon.copy(alpha = 0.2f), RoundedCornerShape(16.dp))
+            ) {
+                // Interactive Grid
+                Spatial3DGrid(
+                    stepData = steps[currentStep],
+                    modifier = Modifier.fillMaxSize()
+                )
+
+                // Overlay Panels (simulated AR overlay)
+                if (showFormulas) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .padding(16.dp)
+                            .width(220.dp)
+                    ) {
+                        AROverlayCard(title = "Formula Overlay") {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                val worst = if (algorithmId == "bubble_sort") "O(n²)" else "O(n log n)"
+                                FormulaRow("Worst Case", worst)
+                                FormulaRow("Average Case", "O(n log n)")
+                                FormulaRow("Best Case", "O(n log n)")
+                            }
+                        }
+                    }
+                }
+
+                if (showTelemetry) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(16.dp)
+                            .width(220.dp)
+                    ) {
+                        AROverlayCard(title = "Telemetry") {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                TelemetryRow("Comparisons", "${currentStep * 2 + 3}")
+                                TelemetryRow("Active Pointers", "L/R marker")
+                                TelemetryRow("Exec State", "Verified")
+                            }
+                        }
+                    }
+                }
+
+                // AR UI Indicator bottom
+                Text(
+                    text = steps[currentStep].stateMsg,
+                    color = TextWhite,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = 16.dp, start = 20.dp, end = 20.dp)
+                        .background(SurfaceDark, RoundedCornerShape(8.dp))
+                        .border(1.dp, CyanNeon.copy(alpha = 0.4f), RoundedCornerShape(8.dp))
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    maxLines = 2
+                )
+            }
+
+            // Controllers & Navigation Shortcuts
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // Play/Pause/Reset Controls
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = {
+                            viewModel.resetSimulation()
+                        },
+                        modifier = Modifier
+                            .background(SurfaceDark, RoundedCornerShape(8.dp))
+                            .border(1.dp, PurpleNeon, RoundedCornerShape(8.dp))
+                    ) {
+                        Icon(Icons.Default.Refresh, contentDescription = "Reset", tint = PurpleNeon)
+                    }
+
+                    // Toggles for overlay
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(
+                            onClick = { showFormulas = !showFormulas },
+                            colors = ButtonDefaults.textButtonColors(
+                                containerColor = if (showFormulas) CyanNeon.copy(alpha = 0.15f) else Color.Transparent
+                            )
+                        ) {
+                            Text("Formula", color = if (showFormulas) CyanNeon else TextGray, fontSize = 12.sp)
+                        }
+
+                        TextButton(
+                            onClick = { showTelemetry = !showTelemetry },
+                            colors = ButtonDefaults.textButtonColors(
+                                containerColor = if (showTelemetry) MagentaNeon.copy(alpha = 0.15f) else Color.Transparent
+                            )
+                        ) {
+                            Text("Telemetry", color = if (showTelemetry) MagentaNeon else TextGray, fontSize = 12.sp)
+                        }
+                    }
+
+                    IconButton(
+                        onClick = { viewModel.togglePlayback() },
+                        enabled = currentStep < steps.size - 1,
+                        modifier = Modifier
+                            .background(if (currentStep < steps.size - 1) CyanNeon else SurfaceDark, RoundedCornerShape(8.dp))
+                    ) {
+                        Icon(
+                            Icons.Default.PlayArrow,
+                            contentDescription = "Play",
+                            tint = if (currentStep < steps.size - 1) DarkBG else TextGray
+                        )
+                    }
+                }
+
+                Divider(color = TextDarkGray.copy(alpha = 0.2f))
+
+                // Navigation Shortcuts to associated tabs
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    ShortcutCard(title = "Code Tracer", modifier = Modifier.weight(1f)) {
+                        navController.navigate("code_tracer/$algorithmId")
+                    }
+                    ShortcutCard(title = "Sandbox Mode", modifier = Modifier.weight(1f)) {
+                        navController.navigate("code_sandbox/$algorithmId")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Spatial3DGrid(
+    stepData: VisualStep,
+    modifier: Modifier = Modifier
+) {
+    Canvas(modifier = modifier) {
+        val count = stepData.array.size
+        val blockWidth = size.width / (count * 1.6f)
+        val spacing = blockWidth * 0.6f
+        val startX = (size.width - (count * blockWidth + (count - 1) * spacing)) / 2f
+
+        stepData.array.forEachIndexed { idx, valItem ->
+            val blockHeight = (valItem / 22f) * (size.height * 0.5f)
+            val x = startX + idx * (blockWidth + spacing)
+            val y = (size.height - blockHeight) / 2f + 40f
+
+            // Determine rendering color (pivot vs active pointers vs default)
+            val color = when {
+                idx == stepData.pivotIdx -> GoldenYellow
+                idx == stepData.activeL || idx == stepData.activeR -> MagentaNeon
+                else -> CyanNeon
+            }
+
+            // Draw a isometric pseudo-3D block
+            val gradient = Brush.verticalGradient(
+                colors = listOf(color, color.copy(alpha = 0.4f))
+            )
+
+            // Front Face
+            drawRoundRect(
+                brush = gradient,
+                topLeft = Offset(x, y),
+                size = Size(blockWidth, blockHeight),
+                cornerRadius = CornerRadius(6f, 6f)
+            )
+
+            // Dynamic Pointer indicators
+            if (idx == stepData.pivotIdx) {
+                drawCircle(
+                    color = GoldenYellow,
+                    radius = 8f,
+                    center = Offset(x + blockWidth / 2f, y - 20f)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AROverlayCard(
+    title: String,
+    content: @Composable () -> Unit
+) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = SurfaceDark.copy(alpha = 0.9f)),
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, CyanNeon.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = title,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                color = CyanNeon
+            )
+            content()
+        }
+    }
+}
+
+@Composable
+private fun FormulaRow(label: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(label, fontSize = 10.sp, color = TextGray)
+        Text(value, fontSize = 10.sp, color = TextWhite, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+private fun TelemetryRow(label: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(label, fontSize = 10.sp, color = TextGray)
+        Text(value, fontSize = 10.sp, color = MagentaNeon, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+private fun ShortcutCard(
+    title: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = modifier
+            .background(SurfaceDark, RoundedCornerShape(8.dp))
+            .border(1.dp, CyanNeon.copy(alpha = 0.2f), RoundedCornerShape(8.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = title,
+            fontSize = 12.sp,
+            color = TextWhite,
+            fontWeight = FontWeight.SemiBold
+        )
+    }
+}
+

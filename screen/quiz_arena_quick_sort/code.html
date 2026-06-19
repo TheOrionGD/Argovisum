@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARgorithm Quiz Arena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Geist:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&family=Space+Grotesk:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#370096",
+                        "on-surface-variant": "#bac9cc",
+                        "surface-container-lowest": "#0e0e13",
+                        "on-primary-fixed-variant": "#004f58",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#20005f",
+                        "tertiary-fixed-dim": "#00e475",
+                        "surface-bright": "#39383e",
+                        "surface-variant": "#35343a",
+                        "surface-container-low": "#1b1b20",
+                        "inverse-on-surface": "#303036",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e4e1e9",
+                        "error": "#ffb4ab",
+                        "primary": "#c3f5ff",
+                        "on-error": "#690005",
+                        "surface-tint": "#00daf3",
+                        "on-secondary-container": "#c0acff",
+                        "tertiary-container": "#22ef7e",
+                        "surface-container-highest": "#35343a",
+                        "outline-variant": "#3b494c",
+                        "secondary-fixed": "#e8deff",
+                        "primary-fixed": "#9cf0ff",
+                        "outline": "#849396",
+                        "on-primary-fixed": "#001f24",
+                        "inverse-surface": "#e4e1e9",
+                        "tertiary-fixed": "#62ff96",
+                        "primary-fixed-dim": "#00daf3",
+                        "surface-dim": "#131318",
+                        "tertiary": "#b1ffbf",
+                        "secondary": "#cdbdff",
+                        "secondary-fixed-dim": "#cdbdff",
+                        "primary-container": "#00e5ff",
+                        "surface-container": "#1f1f25",
+                        "secondary-container": "#5203d5",
+                        "on-tertiary-fixed-variant": "#005226",
+                        "on-tertiary": "#003918",
+                        "on-primary": "#00363d",
+                        "on-background": "#e4e1e9",
+                        "on-primary-container": "#00626e",
+                        "inverse-primary": "#006875",
+                        "surface": "#131318",
+                        "surface-container-high": "#2a292f",
+                        "on-tertiary-fixed": "#00210b",
+                        "on-tertiary-container": "#006731",
+                        "background": "#131318",
+                        "on-secondary-fixed-variant": "#4f00d0",
+                        "warning-amber": "#FFB300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-mobile": "12px",
+                        "base": "4px",
+                        "md": "24px",
+                        "xl": "48px",
+                        "margin-mobile": "20px",
+                        "lg": "32px",
+                        "xs": "8px",
+                        "sm": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "code-sm": ["Geist"],
+                        "headline-xl": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Geist"],
+                        "headline-lg-mobile": ["Space Grotesk"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0F;
+            color: #e4e1e9;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(15, 15, 26, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 218, 243, 0.1);
+        }
+        .glass-panel-interactive {
+            background: rgba(25, 25, 40, 0.5);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(0, 218, 243, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glass-panel-interactive:active {
+            transform: scale(0.98);
+            border-color: rgba(0, 218, 243, 0.5);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+        .glow-amber {
+            box-shadow: 0 0 20px rgba(255, 179, 0, 0.5);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes pulse-amber {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+        .animate-pulse-amber {
+            animation: pulse-amber 2s infinite ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container/60 backdrop-blur-3xl border-b border-primary/10 px-margin-mobile py-base flex justify-between items-center shadow-[0_0_40px_rgba(0,218,243,0.1)]">
+<div class="flex items-center gap-sm">
+<button class="active:scale-95 duration-200 text-primary">
+<span class="material-symbols-outlined">spatial_tracking</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">Quiz — Quick Sort</h1>
+</div>
+<button class="active:scale-95 duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 pt-24 pb-32 px-margin-mobile flex flex-col gap-md">
+<!-- Timer Section -->
+<div class="relative w-full flex flex-col items-center gap-xs">
+<span class="font-label-md text-label-md text-warning-amber font-bold drop-shadow-[0_0_8px_rgba(255,179,0,0.4)]">00:42 remaining</span>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-warning-amber glow-amber w-[70%] transition-all duration-1000 ease-linear" id="timer-bar"></div>
+</div>
+</div>
+<!-- Question Card -->
+<section class="glass-panel p-md rounded-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface leading-tight">
+                Which element is the correct PIVOT for the next partition step?
+            </h2>
+</section>
+<!-- AR Viewport -->
+<section class="relative w-full h-[353px] rounded-2xl overflow-hidden border border-primary/20 bg-black">
+<!-- Simulated AR Camera Feed -->
+<div class="absolute inset-0 opacity-40 mix-blend-overlay pointer-events-none" data-alt="A cinematic third-person view of a high-tech laboratory with soft neon blue floor patterns and floating data streams. The lighting is low and atmospheric, mimicking a futuristic coding environment. Deep shadows and glowing UI elements suggest a spatial computing experience." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDyd2xWKHQmhHC5L4hos4rqHq6ectbN4LdtqQ9u312TqeZfa_KJnRzRvnAchF399MBHBnR3lyfo1MpuCCBUyQS9s1geGCee1yRKexaXjKwlVqt7zD5FBOlXqNATaHtjtx3Wfr1nLFN83TyUppgDwQDg4MtaWGN1s0-c9nXkiRRmuN8rHHXPMtT5uB3zceE-PHeFpg9z6aiTWrRkDXfkBJTrAmZNLGIUZPku_qfgd939DWoPvNAyunrJgTcu09S5UIqF4t3c7QYpvDQR')"></div>
+<!-- 3D Bar Blocks Overlay -->
+<div class="absolute inset-0 flex items-end justify-center gap-base px-sm pb-lg">
+<!-- Bar 1 -->
+<div class="flex flex-col items-center gap-xs">
+<span class="font-code-sm text-code-sm text-primary">12</span>
+<div class="w-8 h-24 bg-primary/30 border border-primary glow-cyan rounded-t-sm"></div>
+</div>
+<!-- Bar 2 -->
+<div class="flex flex-col items-center gap-xs">
+<span class="font-code-sm text-code-sm text-primary">5</span>
+<div class="w-8 h-12 bg-primary/30 border border-primary glow-cyan rounded-t-sm"></div>
+</div>
+<!-- Bar 3 (Pivot Focus) -->
+<div class="flex flex-col items-center gap-xs animate-pulse-amber">
+<span class="font-code-sm text-code-sm text-warning-amber font-bold">8</span>
+<div class="w-8 h-20 bg-warning-amber/40 border-2 border-warning-amber glow-amber rounded-t-sm"></div>
+</div>
+<!-- Bar 4 -->
+<div class="flex flex-col items-center gap-xs">
+<span class="font-code-sm text-code-sm text-primary">19</span>
+<div class="w-8 h-32 bg-primary/30 border border-primary glow-cyan rounded-t-sm"></div>
+</div>
+<!-- Bar 5 -->
+<div class="flex flex-col items-center gap-xs">
+<span class="font-code-sm text-code-sm text-primary">2</span>
+<div class="w-8 h-8 bg-primary/30 border border-primary glow-cyan rounded-t-sm"></div>
+</div>
+<!-- Bar 6 -->
+<div class="flex flex-col items-center gap-xs">
+<span class="font-code-sm text-code-sm text-primary">1</span>
+<div class="w-8 h-4 bg-primary/30 border border-primary glow-cyan rounded-t-sm"></div>
+</div>
+</div>
+<!-- AR UI Overlays -->
+<div class="absolute top-sm left-sm bg-primary/10 backdrop-blur-md px-xs py-1 rounded-sm border border-primary/20">
+<span class="text-[10px] font-code-sm text-primary uppercase tracking-widest">AR_FEED_ACTIVE</span>
+</div>
+<div class="absolute top-sm right-sm text-primary">
+<span class="material-symbols-outlined text-sm">fullscreen</span>
+</div>
+</section>
+<!-- Answer Grid -->
+<section class="grid grid-cols-2 gap-sm">
+<button class="glass-panel-interactive p-md rounded-xl flex items-center justify-center font-headline-md text-headline-md text-on-surface hover:bg-primary/10">
+                A) 5
+            </button>
+<button class="glass-panel-interactive p-md rounded-xl flex items-center justify-center font-headline-md text-headline-md text-on-surface hover:bg-primary/10">
+                B) 8
+            </button>
+<button class="glass-panel-interactive p-md rounded-xl flex items-center justify-center font-headline-md text-headline-md text-on-surface hover:bg-primary/10">
+                C) 2
+            </button>
+<button class="glass-panel-interactive p-md rounded-xl flex items-center justify-center font-headline-md text-headline-md text-on-surface hover:bg-primary/10">
+                D) 1
+            </button>
+</section>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 w-full z-50 p-margin-mobile bg-surface/40 backdrop-blur-3xl border-t border-primary/10">
+<button class="w-full bg-gradient-to-r from-primary-container to-secondary py-md rounded-xl font-headline-md text-headline-md text-on-primary shadow-[0_0_25px_rgba(0,229,255,0.4)] active:scale-[0.98] transition-transform">
+            Submit
+        </button>
+</footer>
+<script>
+        // Simple timer logic for visual flair
+        let width = 70;
+        const timerBar = document.getElementById('timer-bar');
+        setInterval(() => {
+            if (width > 0) {
+                width -= 0.5;
+                timerBar.style.width = width + '%';
+            }
+        }, 1000);
+
+        // Micro-interaction for answer selection
+        const buttons = document.querySelectorAll('.glass-panel-interactive');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('bg-primary/20', 'border-primary'));
+                btn.classList.add('bg-primary/20', 'border-primary');
+            });
+        });
+    </script>
+</body></html>

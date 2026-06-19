@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARgorithm | Create Account</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=Geist:wght@300;400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Space+Grotesk:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#cdbdff",
+                    "outline": "#849396",
+                    "on-primary-container": "#00626e",
+                    "secondary-fixed-dim": "#cdbdff",
+                    "inverse-surface": "#e4e1e9",
+                    "on-tertiary-fixed-variant": "#005226",
+                    "primary-fixed-dim": "#00daf3",
+                    "on-primary-fixed": "#001f24",
+                    "inverse-on-surface": "#303036",
+                    "error": "#ffb4ab",
+                    "outline-variant": "#3b494c",
+                    "surface-container-high": "#2a292f",
+                    "on-secondary-fixed-variant": "#4f00d0",
+                    "surface-variant": "#35343a",
+                    "on-surface": "#e4e1e9",
+                    "inverse-primary": "#006875",
+                    "surface-container": "#1f1f25",
+                    "surface-bright": "#39383e",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#00210b",
+                    "primary": "#c3f5ff",
+                    "surface-container-lowest": "#0e0e13",
+                    "surface-container-low": "#1b1b20",
+                    "secondary-fixed": "#e8deff",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#370096",
+                    "tertiary-fixed-dim": "#00e475",
+                    "secondary-container": "#5203d5",
+                    "error-container": "#93000a",
+                    "tertiary": "#b1ffbf",
+                    "on-background": "#e4e1e9",
+                    "tertiary-fixed": "#62ff96",
+                    "on-secondary-fixed": "#20005f",
+                    "on-tertiary-container": "#006731",
+                    "surface": "#131318",
+                    "on-primary-fixed-variant": "#004f58",
+                    "on-surface-variant": "#bac9cc",
+                    "tertiary-container": "#22ef7e",
+                    "on-primary": "#00363d",
+                    "background": "#131318",
+                    "on-secondary-container": "#c0acff",
+                    "surface-dim": "#131318",
+                    "primary-fixed": "#9cf0ff",
+                    "surface-tint": "#00daf3",
+                    "surface-container-highest": "#35343a",
+                    "primary-container": "#00e5ff",
+                    "on-tertiary": "#003918"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter-mobile": "12px",
+                    "base": "4px",
+                    "xl": "48px",
+                    "sm": "16px",
+                    "lg": "32px",
+                    "md": "24px",
+                    "margin-mobile": "20px",
+                    "xs": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"],
+                    "code-sm": ["Geist"],
+                    "body-md": ["Inter"],
+                    "headline-xl": ["Space Grotesk"],
+                    "headline-lg-mobile": ["Space Grotesk"],
+                    "label-md": ["Geist"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0F;
+            color: #e4e1e9;
+            overflow-x: hidden;
+        }
+
+        .spatial-blur {
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+        }
+
+        .neon-glow-violet {
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.15);
+        }
+
+        .glass-panel {
+            background: rgba(15, 15, 26, 0.6);
+            border: 1px solid rgba(0, 218, 243, 0.1);
+            position: relative;
+        }
+
+        .glass-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(to bottom right, rgba(0, 218, 243, 0.2), transparent, rgba(205, 189, 255, 0.2));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .cyan-gradient-btn {
+            background: linear-gradient(135deg, #00daf3 0%, #7c3aed 100%);
+            box-shadow: 0 0 20px rgba(0, 218, 243, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cyan-gradient-btn:hover {
+            box-shadow: 0 0 30px rgba(0, 218, 243, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .floating-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .input-focus-glow:focus-within {
+            border-color: #00daf3;
+            box-shadow: 0 0 15px rgba(0, 218, 243, 0.2);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-body-md text-body-md-mobile flex flex-col items-center">
+<!-- Atmospheric Background Elements -->
+<div class="floating-orb w-[500px] h-[500px] bg-secondary top-[-10%] right-[-10%]"></div>
+<div class="floating-orb w-[600px] h-[600px] bg-primary-fixed-dim bottom-[-20%] left-[-15%]"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-primary/10 shadow-[0_0_20px_rgba(0,218,243,0.1)] flex items-center px-margin-mobile h-16">
+<button class="active:scale-95 duration-200 transition-colors hover:text-primary-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex-1 text-center px-4">
+<h1 class="font-headline-md text-headline-md-mobile font-bold text-primary dark:text-primary-fixed-dim tracking-wider">CREATE ACCOUNT</h1>
+<p class="text-[12px] text-outline opacity-80 uppercase tracking-widest font-label-md">Join the ARgorithm learning network</p>
+</div>
+<div class="w-8"></div> <!-- Spacer for centering -->
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-primary absolute top-4 right-4 z-50 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="light_mode">light_mode</span>
+</button></header>
+<main class="flex-1 w-full max-w-lg mt-24 mb-12 px-margin-mobile flex flex-col gap-8">
+<!-- Registration Card -->
+<div class="glass-panel spatial-blur neon-glow-violet rounded-3xl p-8 flex flex-col gap-6">
+<!-- Full Name -->
+<div class="flex flex-col gap-2 group">
+<label class="font-label-md text-label-md text-outline px-1">Full Name</label>
+<div class="relative flex items-center glass-panel rounded-xl border border-primary/10 bg-surface-container-low/40 h-14 input-focus-glow transition-all">
+<span class="material-symbols-outlined ml-4 text-outline group-focus-within:text-primary transition-colors" data-icon="person">person</span>
+<input class="bg-transparent border-none focus:ring-0 w-full h-full px-4 text-on-surface font-body-md placeholder:text-outline/50" placeholder="Your full name" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-2 group">
+<label class="font-label-md text-label-md text-outline px-1">Email Address</label>
+<div class="relative flex items-center glass-panel rounded-xl border border-primary/10 bg-surface-container-low/40 h-14 input-focus-glow transition-all">
+<span class="material-symbols-outlined ml-4 text-outline group-focus-within:text-primary transition-colors" data-icon="mail">mail</span>
+<input class="bg-transparent border-none focus:ring-0 w-full h-full px-4 text-on-surface font-body-md placeholder:text-outline/50" placeholder="University or personal email" type="email"/>
+</div>
+</div>
+<!-- Username -->
+<div class="flex flex-col gap-2 group">
+<label class="font-label-md text-label-md text-outline px-1">Username</label>
+<div class="relative flex items-center glass-panel rounded-xl border border-primary/10 bg-surface-container-low/40 h-14 input-focus-glow transition-all">
+<span class="material-symbols-outlined ml-4 text-outline group-focus-within:text-primary transition-colors" data-icon="alternate_email">alternate_email</span>
+<input class="bg-transparent border-none focus:ring-0 w-full h-full px-4 text-on-surface font-body-md placeholder:text-outline/50" placeholder="Choose a unique username" type="text"/>
+</div>
+</div>
+<!-- Password -->
+<div class="flex flex-col gap-2 group">
+<label class="font-label-md text-label-md text-outline px-1">Password</label>
+<div class="relative flex items-center glass-panel rounded-xl border border-primary/10 bg-surface-container-low/40 h-14 input-focus-glow transition-all">
+<span class="material-symbols-outlined ml-4 text-outline group-focus-within:text-primary transition-colors" data-icon="lock">lock</span>
+<input class="bg-transparent border-none focus:ring-0 w-full h-full px-4 text-on-surface font-body-md placeholder:text-outline/50" id="pass-1" placeholder="Create a strong password" type="password"/>
+<button class="mr-4 text-outline hover:text-primary transition-colors" onclick="togglePass('pass-1')">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+<div class="flex items-center gap-2 mt-1 px-1"><div class="flex-1 flex gap-1"><div class="h-1 flex-1 rounded-full bg-tertiary-fixed-dim"></div><div class="h-1 flex-1 rounded-full bg-tertiary-fixed-dim"></div><div class="h-1 flex-1 rounded-full bg-tertiary-fixed-dim"></div><div class="h-1 flex-1 rounded-full bg-tertiary-fixed-dim"></div></div><span class="text-[12px] font-label-md text-tertiary-fixed-dim">Strong</span></div></div>
+<!-- Confirm Password -->
+<div class="flex flex-col gap-2 group">
+<label class="font-label-md text-label-md text-outline px-1">Confirm Password</label>
+<div class="relative flex items-center glass-panel rounded-xl border border-primary/10 bg-surface-container-low/40 h-14 input-focus-glow transition-all shadow-[0_0_15px_rgba(0,228,117,0.2)]" style="border-color: #00e475;">
+<span class="material-symbols-outlined ml-4 text-outline group-focus-within:text-primary transition-colors" data-icon="shield">shield</span>
+<input class="bg-transparent border-none focus:ring-0 w-full h-full px-4 text-on-surface font-body-md placeholder:text-outline/50" id="pass-2" placeholder="Re-enter your password" type="password"/>
+<span class="material-symbols-outlined text-tertiary-fixed-dim mr-2" data-icon="check_circle">check_circle</span><button class="mr-4 text-outline hover:text-primary transition-colors" onclick="togglePass('pass-2')">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Terms -->
+<p class="text-[12px] text-center text-outline-variant leading-relaxed font-body-md mt-2">
+                By registering, you agree to our 
+                <a class="text-primary hover:underline font-medium" href="#">Terms of Use</a> 
+                and 
+                <a class="text-primary hover:underline font-medium" href="#">Privacy Policy</a>
+</p>
+<!-- CTA -->
+<button class="cyan-gradient-btn w-full h-14 rounded-xl text-on-primary-fixed font-headline-md text-[18px] font-bold uppercase tracking-widest mt-4 active:scale-95 duration-200">
+                Create Account
+            </button>
+</div>
+<!-- Footer -->
+<div class="text-center">
+<p class="font-body-md text-on-surface-variant">
+                Already have an account? 
+                <a class="text-primary font-bold hover:underline ml-1" href="#">Login</a>
+</p>
+</div>
+</main>
+<!-- Visual Element: Algorithmic Node Decoration -->
+<div class="fixed bottom-10 right-10 opacity-20 pointer-events-none hidden lg:block">
+<div class="w-64 h-64 border-[1px] border-primary-fixed-dim/30 rounded-full flex items-center justify-center animate-[spin_20s_linear_infinite]">
+<div class="w-48 h-48 border-[1px] border-secondary/30 rounded-full flex items-center justify-center animate-[spin_15s_linear_infinite_reverse]">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="hub">hub</span>
+</div>
+</div>
+</div>
+<script>
+        function togglePass(id) {
+            const el = document.getElementById(id);
+            if (el.type === "password") {
+                el.type = "text";
+                event.currentTarget.querySelector('span').innerText = 'visibility_off';
+            } else {
+                el.type = "password";
+                event.currentTarget.querySelector('span').innerText = 'visibility';
+            }
+        }
+
+        // Add subtle mouse move effect to cards
+        document.addEventListener('mousemove', (e) => {
+            const glass = document.querySelector('.glass-panel');
+            const rect = glass.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Apply a very subtle radial gradient shift if desired
+            // glass.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(205, 189, 255, 0.05) 0%, rgba(15, 15, 26, 0.6) 70%)`;
+        });
+    </script>
+</body></html>

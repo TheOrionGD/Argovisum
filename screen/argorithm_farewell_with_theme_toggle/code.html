@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARgorithm | Farewell</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Geist:wght@100;400;700&amp;family=Inter:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Space+Grotesk:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#22ef7e",
+                    "on-tertiary-container": "#006731",
+                    "surface-variant": "#35343a",
+                    "surface-tint": "#00daf3",
+                    "on-secondary-fixed-variant": "#4f00d0",
+                    "surface-dim": "#131318",
+                    "background": "#0A0A0F",
+                    "on-secondary": "#370096",
+                    "surface": "#131318",
+                    "on-tertiary-fixed": "#00210b",
+                    "surface-container": "#1f1f25",
+                    "primary": "#00e5ff",
+                    "surface-container-high": "#2a292f",
+                    "on-primary": "#00363d",
+                    "primary-container": "#00e5ff",
+                    "on-background": "#e4e1e9",
+                    "surface-container-lowest": "#0e0e13",
+                    "on-primary-container": "#00626e",
+                    "surface-container-low": "#1b1b20",
+                    "secondary-fixed": "#e8deff",
+                    "on-secondary-fixed": "#20005f",
+                    "secondary-fixed-dim": "#cdbdff",
+                    "error-container": "#93000a",
+                    "on-secondary-container": "#c0acff",
+                    "tertiary-fixed": "#62ff96",
+                    "tertiary": "#b1ffbf",
+                    "on-surface-variant": "#bac9cc",
+                    "primary-fixed": "#9cf0ff",
+                    "on-surface": "#e4e1e9",
+                    "inverse-surface": "#e4e1e9",
+                    "error": "#ffb4ab",
+                    "secondary": "#cdbdff",
+                    "on-error": "#690005",
+                    "tertiary-fixed-dim": "#00e475",
+                    "outline-variant": "#3b494c",
+                    "on-primary-fixed-variant": "#004f58",
+                    "inverse-on-surface": "#303036",
+                    "primary-fixed-dim": "#00daf3",
+                    "on-tertiary": "#003918",
+                    "on-primary-fixed": "#001f24",
+                    "surface-container-highest": "#35343a",
+                    "surface-bright": "#39383e",
+                    "on-tertiary-fixed-variant": "#005226",
+                    "outline": "#849396",
+                    "secondary-container": "#5203d5",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#006875",
+                    "neon-violet": "#5203d5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "margin-mobile": "20px",
+                    "xl": "48px",
+                    "lg": "32px",
+                    "gutter-mobile": "12px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "label-md": ["Geist"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"],
+                    "code-sm": ["Geist"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-lg-mobile": ["Space Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0F;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .starfield-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #11111a 0%, #0A0A0F 100%);
+            pointer-events: none;
+        }
+
+        .glass-panel {
+            background: rgba(15, 15, 26, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(82, 3, 213, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(0, 229, 255, 0.4);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .violet-glow {
+            box-shadow: 0 0 15px rgba(82, 3, 213, 0.3);
+        }
+
+        .cyan-glow-text {
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+        }
+
+        .scrolling-content {
+            padding-bottom: 120px;
+            position: relative;
+            z-index: 10;
+        }
+
+        #threejs-container-ANIMATION_58 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- Three.js Starfield Background -->
+<div id="threejs-container-ANIMATION_58"></div>
+<div class="starfield-overlay"></div>
+<!-- Main Content Container -->
+<main class="max-w-4xl mx-auto px-margin-mobile py-xl flex flex-col items-center scrolling-content"><div class="w-full flex justify-end mb-md"><button class="w-12 h-12 glass-panel rounded-full flex items-center justify-center text-primary hover:scale-110 active:scale-95 transition-all shadow-[0_0_15px_rgba(0,229,255,0.2)]"><span class="material-symbols-outlined">light_mode</span></button></div>
+<!-- Top Section -->
+<section class="flex flex-col items-center text-center mb-xl">
+<div class="relative w-16 h-16 mb-md animate-pulse">
+<img alt="ARgorithm Logo" class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,229,255,0.6)]" src="https://lh3.googleusercontent.com/aida/AP1WRLtrGpz4HTlJnUe04HIAehtPR1a12QZVjlo8SWy65PrybQSrmTL2M7m65rjHB-GQ6RWfKphmMsB2FSPT9Gs1VZNJyvsVqRPnj9OdA_PDNbpU3lHyEuC9tjOJgVN9w-XnOtQMXxDJTpkXa8OhVIySQRrMPlSmDN7jC_WWx97_Zfio-FE_EhGBk7T8aK3VKx0wT4dWwpAsUml_-SQ54DNv-YBNpE0VhogNiaL0yKG2VtZFLpQb7lEBM2i3uf4"/>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-white mb-xs tracking-tight">
+                Thank you for learning with us <span class="inline-block animate-bounce">🚀</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">
+                Built with passion by <span class="text-primary font-semibold">Team IDIAN FUTURE</span>
+</p>
+</section>
+<!-- Developers Section -->
+<section class="w-full mb-xl">
+<div class="flex items-center justify-between mb-lg px-2">
+<h2 class="font-headline-lg text-headline-lg text-primary cyan-glow-text">Meet the Developers</h2>
+<div class="h-px flex-grow ml-md bg-gradient-to-r from-primary/30 to-transparent"></div>
+</div>
+<!-- Bento Grid of Devs -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md w-full">
+<!-- Dev Card 1 -->
+<div class="glass-panel rounded-xl p-md flex items-center space-x-md group">
+<div class="w-16 h-16 rounded-full violet-glow border-2 border-neon-violet/40 overflow-hidden flex-shrink-0 bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-neon-violet text-3xl">person</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-white group-hover:text-primary transition-colors">Godfrey</h3>
+<p class="font-label-md text-label-md text-primary opacity-80 uppercase tracking-widest">Technical Lead</p>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-neon-violet/10 hover:bg-neon-violet/30 transition-all text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">share</span>
+</button>
+</div>
+<!-- Dev Card 2 -->
+<div class="glass-panel rounded-xl p-md flex items-center space-x-md group">
+<div class="w-16 h-16 rounded-full violet-glow border-2 border-neon-violet/40 overflow-hidden flex-shrink-0 bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-neon-violet text-3xl">person</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-white group-hover:text-primary transition-colors">Nandini</h3>
+<p class="font-label-md text-label-md text-primary opacity-80 uppercase tracking-widest">Project Manager</p>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-neon-violet/10 hover:bg-neon-violet/30 transition-all text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">share</span>
+</button>
+</div>
+<!-- Dev Card 3 -->
+<div class="glass-panel rounded-xl p-md flex items-center space-x-md group">
+<div class="w-16 h-16 rounded-full violet-glow border-2 border-neon-violet/40 overflow-hidden flex-shrink-0 bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-neon-violet text-3xl">person</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-white group-hover:text-primary transition-colors">Grish</h3>
+<p class="font-label-md text-label-md text-primary opacity-80 uppercase tracking-widest">Software Engineer</p>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-neon-violet/10 hover:bg-neon-violet/30 transition-all text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">share</span>
+</button>
+</div>
+<!-- Dev Card 4 -->
+<div class="glass-panel rounded-xl p-md flex items-center space-x-md group">
+<div class="w-16 h-16 rounded-full violet-glow border-2 border-neon-violet/40 overflow-hidden flex-shrink-0 bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-neon-violet text-3xl">person</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-white group-hover:text-primary transition-colors">Rexcia</h3>
+<p class="font-label-md text-label-md text-primary opacity-80 uppercase tracking-widest">Interaction Designer</p>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-neon-violet/10 hover:bg-neon-violet/30 transition-all text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">share</span>
+</button>
+</div>
+<!-- Dev Card 5 -->
+<div class="glass-panel rounded-xl p-md flex items-center space-x-md group">
+<div class="w-16 h-16 rounded-full violet-glow border-2 border-neon-violet/40 overflow-hidden flex-shrink-0 bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-neon-violet text-3xl">person</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-white group-hover:text-primary transition-colors">Sachin</h3>
+<p class="font-label-md text-label-md text-primary opacity-80 uppercase tracking-widest">3D Simulation Engineer</p>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-neon-violet/10 hover:bg-neon-violet/30 transition-all text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">share</span>
+</button>
+</div>
+<!-- Dev Card 6 -->
+<div class="glass-panel rounded-xl p-md flex items-center space-x-md group">
+<div class="w-16 h-16 rounded-full violet-glow border-2 border-neon-violet/40 overflow-hidden flex-shrink-0 bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-neon-violet text-3xl">person</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-white group-hover:text-primary transition-colors">Manasha</h3>
+<p class="font-label-md text-label-md text-primary opacity-80 uppercase tracking-widest">QA &amp; Documentation</p>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-neon-violet/10 hover:bg-neon-violet/30 transition-all text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">share</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Feedback Banner -->
+<section class="w-full mb-xl">
+<div class="h-px w-full bg-gradient-to-r from-transparent via-primary/20 to-transparent mb-xl"></div>
+<div class="glass-panel p-lg rounded-2xl flex flex-col md:flex-row items-center justify-between border-primary/10">
+<div class="flex items-center space-x-lg mb-md md:mb-0">
+<div class="w-14 h-14 bg-surface-variant flex items-center justify-center rounded-xl">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">rate_review</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-white">Share Your Experience</h4>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-70">Help us improve ARgorithm — takes 2 minutes</p>
+</div>
+</div>
+<button class="px-lg py-sm bg-primary text-on-primary font-bold rounded-xl flex items-center space-x-sm hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(0,229,255,0.4)]">
+<span class="font-label-md text-label-md">Open Feedback Form</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full flex flex-col items-center">
+<p class="font-code-sm text-code-sm text-on-surface-variant opacity-50 mb-lg tracking-widest">© 2026 IDIAN FUTURE | ARgorithm v1.0</p>
+<button class="group relative px-xl py-md bg-surface-container rounded-full border border-error/20 hover:border-error/60 transition-all hover:shadow-[0_0_30px_rgba(255,180,171,0.15)] flex items-center space-x-sm active:scale-95" onclick="window.close()">
+<div class="absolute inset-0 bg-error/5 opacity-0 group-hover:opacity-100 rounded-full transition-opacity"></div>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">power_settings_new</span>
+<span class="font-headline-md text-headline-md text-white font-bold tracking-tight">Close App</span>
+</button>
+</footer>
+</main>
+<script>
+    // Three.js Starfield Implementation <!-- STITCH_THREEJS_START:ANIMATION_58 class="" -->
+<div class="" style="display:block;width:100%;height:100%;min-height:200px;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_58" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_58');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  (function() {
+  const container = document.getElementById('threejs-container-ANIMATION_58');
+  if (!container) return;
+
+  const width = container.clientWidth || window.innerWidth;
+  const height = container.clientHeight || window.innerHeight;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+  camera.position.z = 5;
+
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  container.appendChild(renderer.domElement);
+
+  // Starfield Geometry
+  const starsCount = 400;
+  const positions = new Float32Array(starsCount * 3);
+  const driftVelocities = new Float32Array(starsCount * 3);
+
+  for (let i = 0; i < starsCount; i++) {
+    // Spread stars in a sphere
+    positions[i * 3] = (Math.random() - 0.5) * 15;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 15;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+    
+    // Very slow drift
+    driftVelocities[i * 3] = (Math.random() - 0.5) * 0.002;
+    driftVelocities[i * 3 + 1] = (Math.random() - 0.5) * 0.002;
+    driftVelocities[i * 3 + 2] = Math.random() * 0.005; // Slow forward drift
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+  const material = new THREE.PointsMaterial({
+    color: 0x00e5ff,
+    size: 0.04,
+    transparent: true,
+    opacity: 0.4,
+    blending: THREE.AdditiveBlending
+  });
+
+  const starField = new THREE.Points(geometry, material);
+  scene.add(starField);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    
+    const pos = geometry.attributes.position.array;
+    for (let i = 0; i < starsCount; i++) {
+      pos[i * 3] += driftVelocities[i * 3];
+      pos[i * 3 + 1] += driftVelocities[i * 3 + 1];
+      pos[i * 3 + 2] += driftVelocities[i * 3 + 2];
+
+      // Reset if stars get too close or far
+      if (pos[i * 3 + 2] > 5) {
+        pos[i * 3 + 2] = -5;
+      }
+    }
+    geometry.attributes.position.needsUpdate = true;
+    
+    // Subtle rotation
+    starField.rotation.y += 0.0002;
+    starField.rotation.x += 0.0001;
+
+    renderer.render(scene, camera);
+  }
+
+  window.addEventListener('resize', () => {
+    const newWidth = container.clientWidth || window.innerWidth;
+    const newHeight = container.clientHeight || window.innerHeight;
+    camera.aspect = newWidth / newHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(newWidth, newHeight);
+  });
+
+  animate();
+})();
+})();
+</script>
+<!-- STITCH_THREEJS_END:ANIMATION_58 -->
+    (function() {
+      const container = document.getElementById('threejs-container-ANIMATION_58');
+      if (!container) return;
+
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+      camera.position.z = 5;
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      // Starfield Geometry
+      const starsCount = 600; // Increased count for better background fill
+      const positions = new Float32Array(starsCount * 3);
+      const driftVelocities = new Float32Array(starsCount * 3);
+
+      for (let i = 0; i &lt; starsCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 15;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 15;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+        
+        driftVelocities[i * 3] = (Math.random() - 0.5) * 0.002;
+        driftVelocities[i * 3 + 1] = (Math.random() - 0.5) * 0.002;
+        driftVelocities[i * 3 + 2] = Math.random() * 0.005;
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+      const material = new THREE.PointsMaterial({
+        color: 0x00e5ff,
+        size: 0.04,
+        transparent: true,
+        opacity: 0.5,
+        blending: THREE.AdditiveBlending
+      });
+
+      const starField = new THREE.Points(geometry, material);
+      scene.add(starField);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        
+        const pos = geometry.attributes.position.array;
+        for (let i = 0; i &lt; starsCount; i++) {
+          pos[i * 3] += driftVelocities[i * 3];
+          pos[i * 3 + 1] += driftVelocities[i * 3 + 1];
+          pos[i * 3 + 2] += driftVelocities[i * 3 + 2];
+
+          if (pos[i * 3 + 2] &gt; 5) {
+            pos[i * 3 + 2] = -5;
+          }
+        }
+        geometry.attributes.position.needsUpdate = true;
+        
+        starField.rotation.y += 0.0002;
+        starField.rotation.x += 0.0001;
+
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener('resize', () =&gt; {
+        const newWidth = window.innerWidth;
+        const newHeight = window.innerHeight;
+        camera.aspect = newWidth / newHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(newWidth, newHeight);
+      });
+
+      animate();
+    })();
+
+    // Hover micro-interaction for cards
+    document.querySelectorAll('.glass-panel').forEach(card =&gt; {
+        card.addEventListener('mousemove', (e) =&gt; {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(0, 229, 255, 0.05) 0%, rgba(15, 15, 26, 0.7) 70%)`;
+        });
+        card.addEventListener('mouseleave', () =&gt; {
+            card.style.background = `rgba(15, 15, 26, 0.7)`;
+        });
+    });
+
+</body></html>

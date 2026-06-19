@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARgorithm Onboarding</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Space Grotesk, Geist, Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;500&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#1b1b20",
+                    "surface-container-lowest": "#0e0e13",
+                    "secondary-fixed": "#e8deff",
+                    "on-tertiary-fixed-variant": "#005226",
+                    "surface-container-highest": "#35343a",
+                    "on-tertiary-fixed": "#00210b",
+                    "on-surface-variant": "#bac9cc",
+                    "surface-variant": "#35343a",
+                    "surface-tint": "#00daf3",
+                    "surface-dim": "#131318",
+                    "inverse-primary": "#006875",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#39383e",
+                    "secondary-fixed-dim": "#cdbdff",
+                    "primary": "#c3f5ff",
+                    "inverse-on-surface": "#303036",
+                    "on-primary-fixed": "#001f24",
+                    "inverse-on-surface": "#303036",
+                    "background": "#131318",
+                    "outline-variant": "#3b494c",
+                    "on-secondary-container": "#c0acff",
+                    "on-primary-fixed-variant": "#004f58",
+                    "on-secondary-fixed-variant": "#4f00d0",
+                    "on-error": "#690005",
+                    "surface": "#131318",
+                    "outline": "#849396",
+                    "on-background": "#e4e1e9",
+                    "secondary": "#cdbdff",
+                    "primary-fixed-dim": "#00daf3",
+                    "on-secondary": "#370096",
+                    "surface-container": "#1f1f25",
+                    "tertiary-fixed": "#62ff96",
+                    "primary-fixed": "#9cf0ff",
+                    "on-secondary-fixed": "#20005f",
+                    "on-tertiary": "#003918",
+                    "on-primary-container": "#00626e",
+                    "on-primary": "#00363d",
+                    "tertiary-fixed-dim": "#00e475",
+                    "tertiary-container": "#22ef7e",
+                    "primary-container": "#00e5ff",
+                    "on-tertiary-container": "#006731",
+                    "secondary-container": "#5203d5",
+                    "surface-container-high": "#2a292f",
+                    "tertiary": "#b1ffbf",
+                    "on-surface": "#e4e1e9",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "32px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "base": "4px",
+                    "xs": "8px",
+                    "xl": "48px",
+                    "gutter-mobile": "12px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-md": ["Geist"],
+                    "headline-lg": ["Space Grotesk"],
+                    "headline-xl": ["Space Grotesk"],
+                    "headline-md": ["Space Grotesk"],
+                    "code-sm": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Space Grotesk"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0F;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glass-panel {
+            background: rgba(15, 15, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 218, 243, 0.1);
+        }
+
+        .primary-gradient-btn {
+            background: linear-gradient(135deg, #00daf3 0%, #cdbdff 100%);
+            box-shadow: 0 0 20px rgba(0, 218, 243, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .primary-gradient-btn:active {
+            transform: scale(0.95);
+            opacity: 0.9;
+        }
+
+        .indicator-active {
+            box-shadow: 0 0 10px #00daf3;
+        }
+
+        .floating-hero {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .glow-cyan {
+            text-shadow: 0 0 15px rgba(0, 218, 243, 0.5);
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen flex flex-col font-body-md text-body-md">
+<!-- Top Navigation Area (Shell suppression active for transactional flow) -->
+<header class="fixed top-0 w-full z-50 flex justify-end px-margin-mobile h-16 items-center">
+<button class="font-label-md text-label-md text-on-surface-variant/70 hover:text-on-surface transition-colors">
+            Skip
+        </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col pt-16 relative">
+<!-- Hero Section (Top 60%) -->
+<section class="flex-[3] flex items-center justify-center relative overflow-hidden px-margin-mobile">
+<!-- Decorative background elements -->
+<div class="absolute w-[300px] h-[300px] bg-primary/10 rounded-full blur-[100px] -top-10 -left-10"></div>
+<div class="absolute w-[250px] h-[250px] bg-secondary/10 rounded-full blur-[80px] bottom-20 -right-10"></div>
+<!-- Main Illustration Container -->
+<div class="relative w-full aspect-square max-w-sm floating-hero flex items-center justify-center">
+<img alt="Immersive AR visualization" class="w-full h-full object-contain drop-shadow-[0_0_30px_rgba(0,218,243,0.2)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK3dM2Bis6SacWSBcVwJVvg6XAug6yk3-QoIDeiwod3NF9v91rVOPnT93QiSq_mJEs5B9YIqWzN1Mjra6DgrfDVqCL7R2tia1pfwxsu_yG6yVU2vxQ2bCS2bvGzB-E8L7gxb1-ZxH064pzBnCBSnbtCBaYfO2B09xuDLmp5YRyHASUF4fBK8EMxY-AH8-I0XFx58J8l510pE2zUghFY7nD98el4c66IeJUzthoVBcZMd0knTGo5BPyK727u1yon70Le6HaqYhbeUeW"/>
+<!-- Artificial HUD Element 1 -->
+<div class="absolute top-4 left-4 glass-panel p-xs rounded-lg border-l-2 border-primary/40 animate-pulse">
+<span class="font-code-sm text-code-sm text-primary tracking-widest opacity-80 uppercase">Processing...</span>
+</div>
+</div>
+</section>
+<!-- Information & Action Area -->
+<section class="flex-[2] glass-panel rounded-t-[40px] px-margin-mobile pt-lg pb-xl flex flex-col items-center justify-between shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+<!-- Text Content -->
+<div class="text-center space-y-sm max-w-xs mx-auto">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface glow-cyan">
+                    Visualize Algorithms in 3D Space
+                </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    Experience data structures and algorithms in an immersive AR environment designed for spatial learning.
+                </p>
+</div>
+<!-- Indicators (Predicted Component: BottomNavBar variant) -->
+<nav class="flex justify-center items-center gap-xs w-full py-md">
+<!-- Active Indicator -->
+<div class="bg-primary-fixed-dim w-3 h-3 rounded-full indicator-active"></div>
+<!-- Inactive Indicators -->
+<div class="bg-outline-variant/40 w-2 h-2 rounded-full"></div>
+<div class="bg-outline-variant/40 w-2 h-2 rounded-full"></div>
+</nav>
+<!-- Bottom Action -->
+<div class="w-full">
+<button class="primary-gradient-btn w-full h-14 rounded-xl flex items-center justify-center gap-xs text-on-primary-fixed font-headline-md text-headline-md tracking-tight">
+                    Next
+                    <span class="material-symbols-outlined font-[600]">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Aesthetic Ambient Particles (Lightweight JS) -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.body;
+            for (let i = 0; i < 20; i++) {
+                const dot = document.createElement('div');
+                const size = Math.random() * 2 + 1;
+                dot.style.position = 'absolute';
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.background = Math.random() > 0.5 ? '#00daf3' : '#cdbdff';
+                dot.style.left = `${Math.random() * 100}vw`;
+                dot.style.top = `${Math.random() * 100}vh`;
+                dot.style.borderRadius = '50%';
+                dot.style.opacity = Math.random() * 0.5;
+                dot.style.pointerEvents = 'none';
+                dot.style.zIndex = '0';
+                dot.animate([
+                    { transform: 'translateY(0) scale(1)', opacity: 0.2 },
+                    { transform: `translateY(-${Math.random() * 100 + 50}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    iterations: Infinity,
+                    delay: Math.random() * 5000
+                });
+                container.appendChild(dot);
+            }
+        });
+    </script>
+</body></html>

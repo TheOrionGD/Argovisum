@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Quiz Results | ARgorithm</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=Geist:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#001f24",
+                    "inverse-surface": "#e4e1e9",
+                    "surface-container": "#1f1f25",
+                    "surface": "#131318",
+                    "secondary": "#cdbdff",
+                    "on-primary-fixed-variant": "#004f58",
+                    "tertiary": "#b1ffbf",
+                    "surface-container-low": "#1b1b20",
+                    "surface-container-high": "#2a292f",
+                    "on-tertiary-fixed": "#00210b",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed-dim": "#00daf3",
+                    "surface-variant": "#35343a",
+                    "on-secondary": "#370096",
+                    "surface-bright": "#39383e",
+                    "primary-container": "#00e5ff",
+                    "outline-variant": "#3b494c",
+                    "inverse-primary": "#006875",
+                    "surface-tint": "#00daf3",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#131318",
+                    "on-secondary-container": "#c0acff",
+                    "secondary-fixed": "#e8deff",
+                    "secondary-container": "#5203d5",
+                    "primary-fixed": "#9cf0ff",
+                    "error-container": "#93000a",
+                    "inverse-on-surface": "#303036",
+                    "on-surface": "#e4e1e9",
+                    "background": "#131318",
+                    "on-primary": "#00363d",
+                    "surface-container-highest": "#35343a",
+                    "surface-container-lowest": "#0e0e13",
+                    "on-secondary-fixed-variant": "#4f00d0",
+                    "on-background": "#e4e1e9",
+                    "tertiary-container": "#22ef7e",
+                    "on-primary-container": "#00626e",
+                    "on-surface-variant": "#bac9cc",
+                    "tertiary-fixed-dim": "#00e475",
+                    "tertiary-fixed": "#62ff96",
+                    "secondary-fixed-dim": "#cdbdff",
+                    "on-tertiary": "#003918",
+                    "primary": "#c3f5ff",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#005226",
+                    "on-tertiary-container": "#006731",
+                    "outline": "#849396",
+                    "on-secondary-fixed": "#20005f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "48px",
+                    "md": "24px",
+                    "base": "4px",
+                    "sm": "16px",
+                    "margin-mobile": "20px",
+                    "xs": "8px",
+                    "lg": "32px",
+                    "gutter-mobile": "12px"
+            },
+            "fontFamily": {
+                    "code-sm": ["Geist"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Geist"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"],
+                    "headline-xl": ["Space Grotesk"],
+                    "headline-lg-mobile": ["Space Grotesk"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0F;
+            color: #e4e1e9;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(15, 15, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 218, 243, 0.1);
+        }
+        .glow-primary {
+            box-shadow: 0 0 20px rgba(0, 218, 243, 0.2);
+        }
+        .glow-violet {
+            box-shadow: 0 0 20px rgba(82, 3, 213, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md">
+<!-- Celebration Background Shader -->
+<!-- STITCH_SHADER_START:ANIMATION_40 class="fixed inset-0 w-full h-full z-0 opacity-40 pointer-events-none" -->
+<div class="fixed inset-0 w-full h-full z-0 opacity-40 pointer-events-none" style="display:block;">
+<canvas height="1282" id="shader-canvas-ANIMATION_40" style="display:block;width:100%;height:100%" width="390"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_40');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+float random(vec2 st) {
+    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+}
+
+void main() {
+    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+    vec3 color = vec3(0.074, 0.074, 0.094); // #131318 surface
+
+    // Particle/Star layer
+    vec2 st = uv * 20.0;
+    vec2 ipos = floor(st);
+    vec2 fpos = fract(st);
+
+    float vel = u_time * 0.5;
+    float n = random(ipos + floor(vel));
+    
+    if (n > 0.98) {
+        float size = 0.1 * random(ipos);
+        float dist = distance(fpos, vec2(0.5));
+        float sparkle = smoothstep(size, 0.0, dist);
+        color += sparkle * vec3(0.0, 0.898, 1.0); // cyan
+    }
+
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_40 -->
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 backdrop-blur-xl border-b border-outline-variant/20 bg-surface-container/60 shadow-lg shadow-primary/10 flex justify-between items-center px-margin-mobile py-4">
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/10 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary">Algorithm Mastery</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/10 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">light_mode</span>
+</button><button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/10 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-primary absolute top-4 right-4 z-50 hover:bg-primary/10 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">light_mode</span>
+</button></header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-margin-mobile flex flex-col items-center z-10 relative" style="opacity: 0; transform: translateY(20px); transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);">
+<!-- Trophy Hero Area -->
+<div class="relative w-full aspect-square max-w-md flex items-center justify-center mb-xs">
+<!-- STITCH_THREEJS_START:ANIMATION_39 class="w-full h-full" -->
+<div class="w-full h-full" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_39" style="width:100%;height:100%"><canvas height="489" style="display: block; width: 350px; height: 350px;" width="489"></canvas></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_39');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(window.devicePixelRatio);
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+scene.add(ambientLight);
+const pointLight = new THREE.PointLight(0x00e5ff, 1.5);
+pointLight.position.set(5, 5, 5);
+scene.add(pointLight);
+
+// Gold Trophy Badge (Simplified 3D Shape)
+const badgeGroup = new THREE.Group();
+
+// Central Hexagon/Shield
+const geometry = new THREE.CylinderGeometry(2, 2, 0.5, 6);
+const material = new THREE.MeshStandardMaterial({ 
+    color: 0xffd700, 
+    metalness: 0.8, 
+    roughness: 0.2,
+    emissive: 0xffaa00,
+    emissiveIntensity: 0.2
+});
+const shield = new THREE.Mesh(geometry, material);
+shield.rotation.x = Math.PI / 2;
+badgeGroup.add(shield);
+
+// Radiant Pulse Ring (Torus)
+const ringGeo = new THREE.TorusGeometry(3.5, 0.05, 16, 100);
+const ringMat = new THREE.MeshBasicMaterial({ 
+    color: 0x00e5ff, 
+    transparent: true, 
+    opacity: 0.5 
+});
+const pulseRing = new THREE.Mesh(ringGeo, ringMat);
+pulseRing.rotation.x = Math.PI / 2;
+badgeGroup.add(pulseRing);
+
+scene.add(badgeGroup);
+camera.position.z = 10;
+
+// Animation Loop
+let time = 0;
+function animate() {
+    requestAnimationFrame(animate);
+    time += 0.02;
+
+    // Badge float and rotate
+    badgeGroup.rotation.y += 0.01;
+    badgeGroup.position.y = Math.sin(time) * 0.2;
+
+    // Pulse Ring Animation
+    pulseRing.scale.x = 1 + Math.sin(time * 2) * 0.2;
+    pulseRing.scale.y = 1 + Math.sin(time * 2) * 0.2;
+    pulseRing.material.opacity = 0.5 - (Math.sin(time * 2) * 0.25);
+
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_39 -->
+</div>
+<!-- Headline -->
+<div class="text-center mb-lg">
+<h2 class="font-headline-xl text-headline-xl text-primary drop-shadow-[0_0_15px_rgba(0,218,243,0.5)]">
+                Gold Badge Earned! 🏆
+            </h2>
+<p class="font-body-lg text-on-surface-variant mt-2">Binary Search Visualization Mastered</p>
+</div>
+<!-- Scoreboard Glass Card -->
+<div class="glass-panel w-full rounded-xl p-lg flex flex-col items-center mb-md glow-primary">
+<span class="font-label-md text-label-md text-primary-fixed-dim mb-base uppercase tracking-widest">Final Result</span>
+<div class="font-headline-xl text-headline-xl text-on-surface">Score: 100%</div>
+<div class="font-body-md text-on-surface-variant mt-xs">Time: 48 seconds</div>
+</div>
+<!-- Stats Chips Row -->
+<div class="flex gap-gutter-mobile w-full mb-lg">
+<div class="flex-1 glass-panel px-4 py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-code-sm text-code-sm text-on-surface">Accuracy: 5/5</span>
+</div>
+<div class="flex-1 glass-panel px-4 py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-code-sm text-code-sm text-on-surface">Speed Bonus: +20 XP</span>
+</div>
+</div>
+<!-- Divider -->
+<div class="w-full h-px bg-outline-variant/30 mb-lg"></div>
+<!-- Actions Stack -->
+<div class="w-full space-y-md">
+<button class="w-full py-4 rounded-xl border border-primary-container text-primary-container font-headline-md text-center bg-primary/5 hover:bg-primary/10 transition-all active:scale-[0.98] duration-200">
+                View Profile
+            </button>
+<button class="w-full py-4 rounded-xl border border-secondary-container text-on-secondary-container font-headline-md text-center bg-secondary-container/10 hover:bg-secondary-container/20 transition-all active:scale-[0.98] duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">leaderboard</span>
+                Leaderboard
+            </button>
+<button class="w-full py-4 rounded-xl bg-surface-container-high/80 backdrop-blur-md text-on-surface-variant font-headline-md text-center border border-outline-variant/10 hover:text-on-surface transition-all active:scale-[0.98] duration-200">
+                Retake Quiz
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl backdrop-blur-2xl border-t border-outline-variant/20 bg-surface-container-low/80 shadow-[0_-8px_40px_-12px_rgba(0,218,243,0.2)] flex justify-around items-center h-20 px-4 pb-safe">
+<!-- Modules -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Modules</span>
+</a>
+<!-- Labs -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+<span class="font-label-md text-label-md">Labs</span>
+</a>
+<!-- Leaderboard -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-md text-label-md">Leaderboard</span>
+</a>
+<!-- Profile (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<!-- Micro-interactions Script -->
+<script>
+        // Subtle hover effects for buttons
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                // Potential for adding haptic feedback triggers or sound in real AR context
+            });
+        });
+
+        // Entrance animation for content
+        document.addEventListener('DOMContentLoaded', () => {
+            const main = document.querySelector('main');
+            main.style.opacity = '0';
+            main.style.transform = 'translateY(20px)';
+            main.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+            
+            requestAnimationFrame(() => {
+                main.style.opacity = '1';
+                main.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

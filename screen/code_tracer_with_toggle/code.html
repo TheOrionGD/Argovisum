@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>ARgorithm - Code Tracer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=Geist:wght@300;400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Space+Grotesk:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-pane {
+            background: rgba(15, 15, 26, 0.7);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+        }
+        .code-active-line {
+            background: rgba(0, 218, 243, 0.08);
+            border-left: 4px solid #00daf3;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(132, 147, 150, 0.3);
+            border-radius: 10px;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        .glow-marker {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#22ef7e",
+                        "surface-container-highest": "#35343a",
+                        "surface-container": "#1f1f25",
+                        "on-background": "#e4e1e9",
+                        "secondary-fixed": "#e8deff",
+                        "on-primary": "#00363d",
+                        "tertiary-fixed-dim": "#00e475",
+                        "surface-container-lowest": "#0e0e13",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#9cf0ff",
+                        "on-error-container": "#ffdad6",
+                        "background": "#131318",
+                        "surface-dim": "#131318",
+                        "primary-fixed-dim": "#00daf3",
+                        "primary": "#c3f5ff",
+                        "on-tertiary-fixed": "#00210b",
+                        "on-secondary-fixed-variant": "#4f00d0",
+                        "surface-container-high": "#2a292f",
+                        "surface-variant": "#35343a",
+                        "on-error": "#690005",
+                        "inverse-primary": "#006875",
+                        "outline-variant": "#3b494c",
+                        "secondary": "#cdbdff",
+                        "on-surface-variant": "#bac9cc",
+                        "outline": "#849396",
+                        "primary-container": "#00e5ff",
+                        "on-tertiary": "#003918",
+                        "on-primary-container": "#00626e",
+                        "on-secondary-container": "#c0acff",
+                        "on-secondary-fixed": "#20005f",
+                        "tertiary": "#b1ffbf",
+                        "inverse-on-surface": "#303036",
+                        "on-secondary": "#370096",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#001f24",
+                        "secondary-container": "#5203d5",
+                        "inverse-surface": "#e4e1e9",
+                        "surface-tint": "#00daf3",
+                        "on-primary-fixed-variant": "#004f58",
+                        "on-surface": "#e4e1e9",
+                        "surface-container-low": "#1b1b20",
+                        "surface": "#131318",
+                        "tertiary-fixed": "#62ff96",
+                        "on-tertiary-container": "#006731",
+                        "on-tertiary-fixed-variant": "#005226",
+                        "secondary-fixed-dim": "#cdbdff",
+                        "surface-bright": "#39383e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "margin-mobile": "20px",
+                        "md": "24px",
+                        "xl": "48px",
+                        "gutter-mobile": "12px",
+                        "lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "code-sm": ["Geist"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-lg-mobile": ["Space Grotesk"],
+                        "label-md": ["Geist"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed-dim/30 overflow-hidden"><button aria-label="Toggle Theme" class="w-10 h-10 rounded-full glass-pane flex items-center justify-center text-primary absolute top-4 right-4 z-50 hover:bg-white/5 transition-all active:scale-95">
+<span class="material-symbols-outlined">light_mode</span>
+</button>
+<!-- AR Camera View (Top 35%) -->
+<div class="fixed top-0 left-0 w-full h-[40%] z-0">
+<div class="relative w-full h-full">
+<!-- Simulated AR Camera Feed with 3D Content -->
+<div class="w-full h-full bg-cover bg-center grayscale-[0.2] brightness-75 blur-sm" data-alt="A high-fidelity augmented reality camera view through a mobile device lens. In the center of a minimalist, dark studio environment, a glowing 3D bar chart representing an algorithm data structure is floating. The bars are translucent cyan and violet glass, pulsating with light. The background is softly blurred with a bokeh effect, creating a sense of depth and technical immersion. Neon light accents highlight the floor beneath the floating 3D model." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCstHcgL1QfqPvZZeUA-3kx_48aj1e5If_mvOoW_noBR2AwXwfAFCPb5GwCL5ANGwi7W7tIxE2YqkMY7TYTzTse1euXkvicxkV2uoLMBZFjmdcxByhcdah91y4G24PLCI95birg-hWwwZAVSkpyQt8BWDFTinFD44ncyi8tOpF-NpdKtgrhpczrtG-S3PvjeIlTIB0mdL_3xOMUiYg9rNqidz0MpA919oPiNtpfW7BjuGox4LSDuSPQBIZxy_iRXjY4YxlR7csl0-bT')"></div>
+<!-- AR Overlay UI Element -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-48 h-48 border-2 border-primary-fixed-dim/20 rounded-full flex items-center justify-center scale-110">
+<div class="w-32 h-32 border border-primary-fixed-dim/40 rounded-full border-dashed animate-[spin_20s_linear_infinite]"></div>
+</div>
+</div>
+<!-- Top App Bar (From Shared Components) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface-container/80 dark:bg-surface-container-high/80 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-primary-container/10">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-fixed-dim">terminal</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary-fixed-dim">Algorithm Visualizer</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/5 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+</header>
+</div>
+</div>
+<!-- Code Tracer Bottom Sheet (Bottom 65%) -->
+<main class="fixed bottom-0 left-0 w-full h-[65%] glass-pane rounded-t-[32px] z-20 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden">
+<!-- Drag Handle & Header -->
+<div class="flex flex-col items-center pt-xs pb-sm px-margin-mobile flex-shrink-0">
+<div class="w-12 h-1.5 bg-outline-variant/40 rounded-full mb-md"></div>
+<div class="w-full flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-background">Code Tracer — Quick Sort</h2>
+<button class="p-xs rounded-full bg-surface-container-high text-on-surface-variant hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">close</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Code Content -->
+<div class="flex-grow overflow-y-auto px-margin-mobile pb-xl">
+<div class="rounded-xl bg-surface-container-lowest/50 border border-white/5 p-sm font-code-sm text-code-sm leading-relaxed overflow-x-hidden">
+<!-- Code Lines -->
+<div class="flex group py-1">
+<span class="w-8 text-outline/50 flex-shrink-0 select-none">1</span>
+<code class="text-on-surface-variant"><span class="text-secondary">function</span> <span class="text-primary-fixed-dim">quickSort</span>(arr, low, high)</code>
+</div>
+<div class="flex group py-1">
+<span class="w-8 text-outline/50 flex-shrink-0 select-none">2</span>
+<code class="text-on-surface-variant ml-4"><span class="text-secondary">if</span> (low &lt; high)</code>
+</div>
+<div class="flex group py-1">
+<span class="w-8 text-outline/50 flex-shrink-0 select-none">3</span>
+<code class="text-on-surface-variant ml-8">pivotIndex = <span class="text-primary-fixed-dim">partition</span>(arr, low, high)</code>
+</div>
+<div class="flex group py-1">
+<span class="w-8 text-outline/50 flex-shrink-0 select-none">4</span>
+<code class="text-on-surface-variant ml-8"><span class="text-primary-fixed-dim">quickSort</span>(arr, low, pivotIndex - 1)</code>
+</div>
+<div class="flex group py-1">
+<span class="w-8 text-outline/50 flex-shrink-0 select-none">5</span>
+<code class="text-on-surface-variant ml-8"><span class="text-primary-fixed-dim">quickSort</span>(arr, pivotIndex + 1, high)</code>
+</div>
+<div class="flex py-1 h-4">
+<span class="w-8 text-outline/50 flex-shrink-0 select-none">6</span>
+<code></code>
+</div>
+<!-- Active Line 7 -->
+<div class="flex code-active-line py-1 -mx-sm px-sm relative brightness-125"><div class="absolute -top-12 left-12 z-50 flex flex-col items-center animate-bounce">
+<div class="glass-pane backdrop-blur-md border border-primary/40 rounded-lg px-sm py-xs shadow-lg">
+<p class="text-[12px] font-body-md text-on-background leading-tight whitespace-nowrap">
+      Comparing arr[i] and arr[j] — if arr[j] is smaller, they swap positions.
+    </p>
+</div>
+<div class="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-primary/40"></div>
+</div>
+<span class="w-8 text-primary-fixed-dim flex-shrink-0 select-none font-bold">7</span>
+<div class="absolute left-1 top-1/2 -translate-y-1/2 text-[10px] text-primary-fixed-dim glow-marker">▶</div>
+<code class="text-primary font-medium"><span class="text-secondary-fixed">function</span> <span class="text-primary-fixed-dim">partition</span>(arr, low, high)</code>
+</div>
+<div class="flex group py-1">
+<span class="w-8 text-outline/50 flex-shrink-0 select-none">8</span>
+<code class="text-on-surface-variant ml-4">pivot = arr[high]</code>
+</div>
+<div class="flex group py-1">
+<span class="w-8 text-outline/50 flex-shrink-0 select-none">9</span>
+<code class="text-on-surface-variant ml-4">i = (low - 1)</code>
+</div>
+<div class="flex group py-1">
+<span class="w-8 text-outline/50 flex-shrink-0 select-none">10</span>
+<code class="text-on-surface-variant ml-4">...</code>
+</div>
+</div>
+<!-- Legend Section -->
+<div class="mt-md flex items-center gap-xs px-xs">
+<span class="text-primary-fixed-dim text-[12px]">▶</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Current execution line</p>
+</div>
+<!-- Variable Watch Panel (Extra Detail for HUD feel) -->
+<div class="mt-lg grid grid-cols-2 gap-sm">
+<div class="glass-pane p-sm rounded-xl border-white/5">
+<p class="text-[10px] uppercase tracking-widest text-outline mb-xs">Pivot</p>
+<p class="font-headline-md text-primary-fixed-dim">42</p>
+</div>
+<div class="glass-pane p-sm rounded-xl border-white/5">
+<p class="text-[10px] uppercase tracking-widest text-outline mb-xs">Depth</p>
+<p class="font-headline-md text-tertiary-fixed-dim">3</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar (From Shared Components) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-sm py-xs pb-safe bg-surface-container-lowest/80 dark:bg-surface-container-lowest/80 backdrop-blur-3xl border-t border-primary/10 shadow-[0_-4px_20px_rgba(0,218,243,0.1)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-outline p-xs hover:text-primary-fixed-dim transition-all active:scale-90 duration-300">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md text-label-md mt-1">Library</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container/30 text-primary-fixed rounded-xl p-xs transition-all active:scale-90 duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-md text-label-md mt-1">Trace</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline p-xs hover:text-primary-fixed-dim transition-all active:scale-90 duration-300">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-md text-label-md mt-1">Analyze</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline p-xs hover:text-primary-fixed-dim transition-all active:scale-90 duration-300">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md mt-1">Settings</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for the bottom sheet
+        const sheet = document.querySelector('main');
+        let startY = 0;
+        let currentY = 0;
+
+        sheet.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        sheet.addEventListener('touchmove', (e) => {
+            currentY = e.touches[0].clientY;
+            const diff = currentY - startY;
+            if (diff > 0) {
+                // Subtle visual feedback for pulling down
+                sheet.style.transform = `translateY(${diff * 0.1}px)`;
+            }
+        }, { passive: true });
+
+        sheet.addEventListener('touchend', () => {
+            sheet.style.transform = `translateY(0)`;
+        });
+
+        // Simulating execution movement (visual only)
+        const activeLine = document.querySelector('.code-active-line');
+        setInterval(() => {
+            activeLine.classList.add('brightness-125');
+            setTimeout(() => activeLine.classList.remove('brightness-125'), 100);
+        }, 3000);
+    </script>
+</body></html>
