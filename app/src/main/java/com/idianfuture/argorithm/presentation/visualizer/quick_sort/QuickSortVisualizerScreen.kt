@@ -33,6 +33,19 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.idianfuture.argorithm.presentation.algorithms.AlgorithmViewModel
 import com.idianfuture.argorithm.domain.models.VisualStep
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+import io.github.sceneview.ar.ARScene
+import io.github.sceneview.rememberEngine
+import io.github.sceneview.rememberModelLoader
+import io.github.sceneview.rememberMaterialLoader
+import io.github.sceneview.node.CubeNode
+import dev.romainguy.kotlin.math.Float3
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QuickSortVisualizerScreen(
@@ -250,47 +263,121 @@ private fun Spatial3DGrid(
     stepData: VisualStep,
     modifier: Modifier = Modifier
 ) {
-    Canvas(modifier = modifier) {
-        val count = stepData.array.size
-        val blockWidth = size.width / (count * 1.6f)
-        val spacing = blockWidth * 0.6f
-        val startX = (size.width - (count * blockWidth + (count - 1) * spacing)) / 2f
+    val context = LocalContext.current
 
-        stepData.array.forEachIndexed { idx, valItem ->
-            val blockHeight = (valItem / 22f) * (size.height * 0.5f)
-            val x = startX + idx * (blockWidth + spacing)
-            val y = (size.height - blockHeight) / 2f + 40f
+    // Camera Permission request flow
+    var hasCameraPermission by remember {
+        mutableStateOf(
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+        )
+    }
 
-            // Determine rendering color (pivot vs active pointers vs default)
-            val color = when {
-                idx == stepData.pivotIdx -> GoldenYellow
-                idx == stepData.activeL || idx == stepData.activeR -> MagentaNeon
-                else -> CyanNeon
-            }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+        onResult = { granted ->
+            hasCameraPermission = granted
+        }
+    )
 
-            // Draw a isometric pseudo-3D block
-            val gradient = Brush.verticalGradient(
-                colors = listOf(color, color.copy(alpha = 0.4f))
-            )
-
-            // Front Face
-            drawRoundRect(
-                brush = gradient,
-                topLeft = Offset(x, y),
-                size = Size(blockWidth, blockHeight),
-                cornerRadius = CornerRadius(6f, 6f)
-            )
-
-            // Dynamic Pointer indicators
-            if (idx == stepData.pivotIdx) {
-                drawCircle(
-                    color = GoldenYellow,
-                    radius = 8f,
-                    center = Offset(x + blockWidth / 2f, y - 20f)
-                )
-            }
+    LaunchedEffect(Unit) {
+        if (!hasCameraPermission) {
+            permissionLauncher.launch(Manifest.permission.CAMERA)
         }
     }
+
+    if (!hasCameraPermission) {
+        Box(
+            modifier = modifier
+                .background(SurfaceDark),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = "Camera Permission Required for AR",
+                    color = TextWhite,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Button(
+                    onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) },
+                    colors = ButtonDefaults.buttonColors(containerColor = CyanNeon)
+                ) {
+                    Text("Grant Permission", color = DarkBG)
+                }
+            }
+        }
+        return
+    }
+
+    val engine = rememberEngine()
+    val modelLoader = rememberModelLoader(engine)
+    val materialLoader = rememberMaterialLoader(engine)
+
+    // Create materials for element states
+    val defaultMaterial = remember(materialLoader) {
+        materialLoader.createColorInstance(
+            color = CyanNeon,
+            metallic = 0.5f,
+            roughness = 0.2f,
+            reflectance = 0.5f
+        )
+    }
+    val pivotMaterial = remember(materialLoader) {
+        materialLoader.createColorInstance(
+            color = GoldenYellow,
+            metallic = 0.8f,
+            roughness = 0.1f,
+            reflectance = 0.8f
+        )
+    }
+    val activeMaterial = remember(materialLoader) {
+        materialLoader.createColorInstance(
+            color = MagentaNeon,
+            metallic = 0.5f,
+            roughness = 0.2f,
+            reflectance = 0.5f
+        )
+    }
+
+    // Build the list of child nodes based on current stepData
+    val count = stepData.array.size
+    val spacing = 0.15f
+    val startX = -(count - 1) * spacing / 2.0f
+
+    val nodes = remember(stepData, defaultMaterial, pivotMaterial, activeMaterial) {
+        stepData.array.mapIndexed { idx, valItem ->
+            val height = (valItem.toFloat() / 22f) * 0.4f + 0.05f
+            val x = startX + idx * spacing
+            val y = height / 2f - 0.2f // position relative to center/camera height
+            val z = -1.2f // place 1.2m in front of camera
+
+            val material = when {
+                idx == stepData.pivotIdx -> pivotMaterial
+                idx == stepData.activeL || idx == stepData.activeR -> activeMaterial
+                else -> defaultMaterial
+            }
+
+            CubeNode(
+                engine = engine,
+                size = Float3(0.08f, height, 0.08f),
+                center = Float3(x, y, z),
+                materialInstance = material
+            )
+        }
+    }
+
+    ARScene(
+        modifier = modifier,
+        engine = engine,
+        modelLoader = modelLoader,
+        childNodes = nodes
+    )
 }
 
 @Composable

@@ -28,6 +28,13 @@ import com.idianfuture.argorithm.presentation.common.ui.ARgorithmCard
 import com.idianfuture.argorithm.ui.theme.*
 import kotlinx.coroutines.delay
 
+import io.github.sceneview.Scene
+import io.github.sceneview.rememberEngine
+import io.github.sceneview.rememberModelLoader
+import io.github.sceneview.rememberMaterialLoader
+import io.github.sceneview.node.CubeNode
+import dev.romainguy.kotlin.math.Float3
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AlgorithmComparisonScreen(navController: NavHostController) {
@@ -239,29 +246,50 @@ private fun SortVisualizerPanel(
             color = accentColor
         )
 
-        // Custom Canvas to draw array elements
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
         ) {
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                val barWidth = size.width / (array.size * 1.5f)
-                val spacing = barWidth / 2f
-                val maxVal = 20f
+            val engine = rememberEngine()
+            val modelLoader = rememberModelLoader(engine)
+            val materialLoader = rememberMaterialLoader(engine)
 
-                array.forEachIndexed { index, valItem ->
-                    val barHeight = (valItem.toFloat() / maxVal) * size.height
-                    val x = index * (barWidth + spacing) + spacing / 2
-                    val y = size.height - barHeight
+            val material = remember(materialLoader, accentColor) {
+                materialLoader.createColorInstance(
+                    color = accentColor,
+                    metallic = 0.5f,
+                    roughness = 0.2f,
+                    reflectance = 0.5f
+                )
+            }
 
-                    drawRect(
-                        color = accentColor,
-                        topLeft = Offset(x, y),
-                        size = Size(barWidth, barHeight)
+            val count = array.size
+            val spacing = 0.15f
+            val startX = -(count - 1) * spacing / 2.0f
+
+            val nodes = remember(array, material) {
+                array.mapIndexed { idx, valItem ->
+                    val height = (valItem.toFloat() / 20f) * 0.4f + 0.05f
+                    val x = startX + idx * spacing
+                    val y = height / 2f - 0.2f
+                    val z = -1.2f
+
+                    CubeNode(
+                        engine = engine,
+                        size = Float3(0.08f, height, 0.08f),
+                        center = Float3(x, y, z),
+                        materialInstance = material
                     )
                 }
             }
+
+            Scene(
+                modifier = Modifier.fillMaxSize(),
+                engine = engine,
+                modelLoader = modelLoader,
+                childNodes = nodes
+            )
         }
     }
 }

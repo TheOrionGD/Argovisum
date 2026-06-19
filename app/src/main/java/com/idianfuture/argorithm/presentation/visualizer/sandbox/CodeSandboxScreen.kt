@@ -33,6 +33,19 @@ import kotlinx.coroutines.delay
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.idianfuture.argorithm.presentation.algorithms.AlgorithmViewModel
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+import io.github.sceneview.ar.ARScene
+import io.github.sceneview.rememberEngine
+import io.github.sceneview.rememberModelLoader
+import io.github.sceneview.rememberMaterialLoader
+import io.github.sceneview.node.CubeNode
+import dev.romainguy.kotlin.math.Float3
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CodeSandboxScreen(
@@ -147,28 +160,93 @@ fun CodeSandboxScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(180.dp)
+                        .height(200.dp)
                         .background(SurfaceDark, RoundedCornerShape(12.dp))
                         .border(1.dp, CyanNeon.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
-                        .padding(16.dp)
                 ) {
-                    Canvas(modifier = Modifier.fillMaxSize()) {
-                        val array = mockRunStates[currentStep]
-                        val barWidth = size.width / (array.size * 1.5f)
-                        val spacing = barWidth / 2f
+                    val context = LocalContext.current
+                    var hasCameraPermission by remember {
+                        mutableStateOf(
+                            ContextCompat.checkSelfPermission(
+                                context,
+                                Manifest.permission.CAMERA
+                            ) == PackageManager.PERMISSION_GRANTED
+                        )
+                    }
 
-                        array.forEachIndexed { index, item ->
-                            val heightPercent = item / 20f
-                            val barHeight = size.height * heightPercent
-                            val x = index * (barWidth + spacing) + spacing / 2
-                            val y = size.height - barHeight
+                    val permissionLauncher = rememberLauncherForActivityResult(
+                        contract = ActivityResultContracts.RequestPermission(),
+                        onResult = { granted ->
+                            hasCameraPermission = granted
+                        }
+                    )
 
-                            drawRect(
+                    if (!hasCameraPermission) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = "Camera Permission Required",
+                                    color = TextWhite,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Button(
+                                    onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) },
+                                    colors = ButtonDefaults.buttonColors(containerColor = CyanNeon),
+                                    modifier = Modifier.height(30.dp),
+                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
+                                ) {
+                                    Text("Enable Camera", color = DarkBG, fontSize = 11.sp)
+                                }
+                            }
+                        }
+                    } else {
+                        val engine = rememberEngine()
+                        val modelLoader = rememberModelLoader(engine)
+                        val materialLoader = rememberMaterialLoader(engine)
+
+                        val cyanMaterial = remember(materialLoader) {
+                            materialLoader.createColorInstance(
                                 color = CyanNeon,
-                                topLeft = Offset(x, y),
-                                size = Size(barWidth, barHeight)
+                                metallic = 0.5f,
+                                roughness = 0.2f,
+                                reflectance = 0.5f
                             )
                         }
+
+                        val array = mockRunStates[currentStep]
+                        val count = array.size
+                        val spacing = 0.15f
+                        val startX = -(count - 1) * spacing / 2.0f
+
+                        val nodes = remember(array, cyanMaterial) {
+                            array.mapIndexed { idx, item ->
+                                val height = (item.toFloat() / 22f) * 0.4f + 0.05f
+                                val x = startX + idx * spacing
+                                val y = height / 2f - 0.2f
+                                val z = -1.2f
+
+                                CubeNode(
+                                    engine = engine,
+                                    size = Float3(0.08f, height, 0.08f),
+                                    center = Float3(x, y, z),
+                                    materialInstance = cyanMaterial
+                                )
+                            }
+                        }
+
+                        ARScene(
+                            modifier = Modifier.fillMaxSize(),
+                            engine = engine,
+                            modelLoader = modelLoader,
+                            childNodes = nodes
+                        )
                     }
                 }
 

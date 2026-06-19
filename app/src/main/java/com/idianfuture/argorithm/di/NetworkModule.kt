@@ -15,8 +15,7 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    // For Android emulator pointing to localhost node server
-    private const val BASE_URL = "http://10.0.2.2:5000/"
+    private val BASE_URL = com.idianfuture.argorithm.BuildConfig.BASE_URL
 
     @Provides
     @Singleton

@@ -81,4 +81,22 @@ router.post('/login', async (req, res) => {
   }
 });
 
+// GET /api/auth/google
+router.get('/google', (req, res) => {
+  // Skeleton implementation for Google OAuth redirect
+  res.json({
+    message: 'Redirecting to Google OAuth login...',
+    oauthUrl: 'https://accounts.google.com/o/oauth2/v2/auth?client_id=YOUR_CLIENT_ID'
+  });
+});
+
+// GET /api/auth/github
+router.get('/github', (req, res) => {
+  // Skeleton implementation for GitHub OAuth redirect
+  res.json({
+    message: 'Redirecting to GitHub OAuth login...',
+    oauthUrl: 'https://github.com/login/oauth/authorize?client_id=YOUR_CLIENT_ID'
+  });
+});
+
 module.exports = router;

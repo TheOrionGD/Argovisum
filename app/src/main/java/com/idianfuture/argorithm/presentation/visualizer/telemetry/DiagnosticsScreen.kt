@@ -58,8 +58,15 @@ fun DiagnosticsScreen(navController: NavHostController) {
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
+                val runtime = Runtime.getRuntime()
+                val usedMemoryMb = (runtime.totalMemory() - runtime.freeMemory()) / (1024 * 1024)
+                val allocatedMemoryMb = runtime.totalMemory() / (1024 * 1024)
+                val maxMemoryMb = runtime.maxMemory() / (1024 * 1024)
+                val activeThreads = Thread.activeCount()
+                val processors = runtime.availableProcessors()
+
                 Text(
-                    text = "MEMORY ALLOCATION",
+                    text = "JVM HEAP TELEMETRY",
                     fontSize = 12.sp,
                     color = TextDarkGray,
                     fontWeight = FontWeight.Bold,
@@ -72,9 +79,9 @@ fun DiagnosticsScreen(navController: NavHostController) {
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        DiagnosticMetricRow(label = "Stack Frame Space", value = "4.2 KB")
-                        DiagnosticMetricRow(label = "Auxiliary Array Storage", value = "1.5 KB")
-                        DiagnosticMetricRow(label = "Total Sandbox Limit", value = "256.0 KB")
+                        DiagnosticMetricRow(label = "Used Heap Memory", value = "$usedMemoryMb MB")
+                        DiagnosticMetricRow(label = "Allocated Heap Memory", value = "$allocatedMemoryMb MB")
+                        DiagnosticMetricRow(label = "Max Sandbox Heap Limit", value = "$maxMemoryMb MB")
                     }
                 }
 
@@ -82,7 +89,7 @@ fun DiagnosticsScreen(navController: NavHostController) {
 
                 // Algorithm execution statistics
                 Text(
-                    text = "EXECUTION METRICS (MOCK)",
+                    text = "DEVICE ENVIRONMENT METRICS",
                     fontSize = 12.sp,
                     color = TextDarkGray,
                     fontWeight = FontWeight.Bold,
@@ -94,9 +101,8 @@ fun DiagnosticsScreen(navController: NavHostController) {
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        DiagnosticMetricRow(label = "Comparison Counters", value = "7 Swaps / 15 Ops")
-                        DiagnosticMetricRow(label = "Active Recursion Depth", value = "2 Levels")
-                        DiagnosticMetricRow(label = "Peak Stack Allocation", value = "128 Bytes")
+                        DiagnosticMetricRow(label = "Active Execution Threads", value = "$activeThreads Threads")
+                        DiagnosticMetricRow(label = "Available CPU Processors", value = "$processors Cores")
                     }
                 }
             }
