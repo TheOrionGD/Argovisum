@@ -42,6 +42,7 @@ out/
 # ─── Node.js / Server ───────────────────────────────────────
 server/node_modules/
 server/.env
+server/Android
 server/npm-debug.log*
 server/yarn-debug.log*
 server/yarn-error.log*
