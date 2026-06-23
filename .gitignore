@@ -76,3 +76,7 @@ $RECYCLE.BIN/
 # ─── Test / Coverage ────────────────────────────────────────
 /test-results/
 /jacoco/
+
+# ─── Custom / Screen recordings ─────────────────────────────
+/screen/
+
