@@ -1,6 +1,8 @@
 # ARgorithm — Augmented Reality Algorithm Visualizer
 
 <div align="center">
+
+```text
     #    ######                                             
    # #   #     #  ####   ####  #####  # ##### #    # #    # 
   #   #  #     # #    # #    # #    # #   #   #    # ##  ## 
@@ -8,7 +10,7 @@
  ####### #   #   #  ### #    # #####  #   #   #    # #    # 
  #     # #    #  #    # #    # #   #  #   #   #    # #    # 
  #     # #     #  ####   ####  #    # #   #   #    # #    # 
-                                                            
+```
 
 
 **Bridging the gap between abstract computer science logic and physical reality.**
