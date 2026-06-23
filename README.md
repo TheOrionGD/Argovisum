@@ -22,6 +22,8 @@
 [![NodeJS](https://img.shields.io/badge/Node.js-18.x-339933?style=for-the-badge&logo=nodedotjs)](https://nodejs.org)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas_Cloud-47A248?style=for-the-badge&logo=mongodb)](https://www.mongodb.com/atlas/database)
 [![JWT](https://img.shields.io/badge/JWT-Protected-000000?style=for-the-badge&logo=jsonwebtokens)](https://jwt.io)
+[![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render)](https://argorithm-backend.onrender.com)
+[![Release](https://img.shields.io/badge/Release-v7.0.3-red?style=for-the-badge&logo=github)](https://github.com/TheOrionGD/ARgorithm-LearningSuite/releases/tag/v7.0.3)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 </div>
@@ -446,7 +448,9 @@ private fun runQuickSort(input: List<Int>): List<VisualStep> {
 
 ## 6. Backend API Reference (RESTful Architecture)
 
-The Node.js Express server exposes RESTful routes for state management and user authentication.
+The Node.js Express server is deployed on **Render** and exposes RESTful routes for state management and user authentication.
+
+**Production API Endpoint**: `https://argorithm-backend.onrender.com`
 
 ### 6.1 Authentication Pipeline
 
@@ -799,8 +803,11 @@ Ensure the target development environments match these platform releases:
     ```
 3.  Configure API connectivity inside `local.properties`:
     ```properties
-    # Local connection endpoint for Development environment
-    api.baseUrl="http://10.0.2.2:5000/api/"
+    # Production backend URL
+    api.baseUrl="https://argorithm-backend.onrender.com/api/"
+    
+    # Or for local development mapping (Android Emulator)
+    # api.baseUrl="http://10.0.2.2:5000/api/"
     ```
 
 ---
