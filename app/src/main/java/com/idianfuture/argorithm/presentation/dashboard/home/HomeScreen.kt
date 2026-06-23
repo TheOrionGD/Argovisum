@@ -123,7 +123,7 @@ fun HomeScreen(navController: NavHostController) {
                     DomainProgress("Circuits", 75, CyanNeon),
                     DomainProgress("Robotics", 40, MagentaNeon),
                     DomainProgress("CS & IT", 90, PurpleNeon),
-                    DomainProgress("Bio", 60, LimeGreen)
+                    DomainProgress("Mechanical & Civil", 10, LimeGreen)
                 )
 
                 domains.forEach { domain ->

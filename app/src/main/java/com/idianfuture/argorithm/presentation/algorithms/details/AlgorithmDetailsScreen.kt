@@ -159,7 +159,7 @@ fun AlgorithmDetailsScreen(
                 // Actions
                 ARgorithmButton(
                     text = "Launch AR Visualizer",
-                    onClick = { navController.navigate("quick_sort_visualizer/$algorithmId") }
+                    onClick = { navController.navigate("ar_visualizer/$algorithmId") }
                 )
 
                 ARgorithmSecondaryButton(

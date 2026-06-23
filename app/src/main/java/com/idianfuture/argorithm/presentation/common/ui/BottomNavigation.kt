@@ -23,7 +23,7 @@ import com.idianfuture.argorithm.ui.theme.*
 enum class BottomTab(val route: String, val label: String, val icon: ImageVector, val color: Color) {
     Home(Route.Home.route, "Home", Icons.Default.Home, CyanNeon),
     Algorithms(Route.AlgorithmSelection.route, "Algorithms", Icons.Default.List, MagentaNeon),
-    Visualizer("quick_sort_visualizer/quick_sort", "Labs", Icons.Default.PlayArrow, PurpleNeon),
+    Visualizer("ar_visualizer/quick_sort", "Labs", Icons.Default.PlayArrow, PurpleNeon),
     Leaderboard(Route.Leaderboard.route, "Ranks", Icons.Default.Star, GoldenYellow),
     Profile(Route.ProfileDomains.route, "Profile", Icons.Default.Person, LimeGreen)
 }
@@ -49,7 +49,7 @@ fun ARgorithmBottomNavigation(
     ) {
         BottomTab.values().forEach { tab ->
             val isSelected = if (tab == BottomTab.Visualizer) {
-                currentRoute?.startsWith("quick_sort_visualizer") == true
+                currentRoute?.startsWith("ar_visualizer") == true
             } else {
                 currentRoute == tab.route
             }

@@ -24,7 +24,7 @@ import com.idianfuture.argorithm.presentation.profile.stats.UserStatsScreen
 import com.idianfuture.argorithm.presentation.algorithms.details.AlgorithmDetailsScreen
 import com.idianfuture.argorithm.presentation.algorithms.selection.AlgorithmSelectionScreen
 import com.idianfuture.argorithm.presentation.visualizer.comparisons.AlgorithmComparisonScreen
-import com.idianfuture.argorithm.presentation.visualizer.quick_sort.QuickSortVisualizerScreen
+import com.idianfuture.argorithm.presentation.visualizer.ARVisualizerScreen
 import com.idianfuture.argorithm.presentation.visualizer.sandbox.CodeSandboxScreen
 import com.idianfuture.argorithm.presentation.visualizer.code_tracer.CodeTracerScreen
 import com.idianfuture.argorithm.presentation.visualizer.formula_overlay.FormulaOverlayScreen
@@ -46,7 +46,7 @@ fun AppNavigation(navController: NavHostController) {
     val tabRoutes = listOf(
         Route.Home.route,
         Route.AlgorithmSelection.route,
-        Route.QuickSortVisualizer.route,
+        Route.ARVisualizer.route,
         Route.Leaderboard.route,
         Route.ProfileDomains.route
     )
@@ -142,11 +142,11 @@ fun AppNavigation(navController: NavHostController) {
 
             // Visualizer Routes
             composable(
-                route = Route.QuickSortVisualizer.route,
+                route = Route.ARVisualizer.route,
                 arguments = listOf(navArgument("algorithmId") { type = NavType.StringType; defaultValue = "quick_sort" })
             ) { backStackEntry ->
                 val algorithmId = backStackEntry.arguments?.getString("algorithmId")
-                QuickSortVisualizerScreen(navController, algorithmId)
+                ARVisualizerScreen(navController, algorithmId)
             }
 
             composable(Route.AlgorithmComparison.route) {

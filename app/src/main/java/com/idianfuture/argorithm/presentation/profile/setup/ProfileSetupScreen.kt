@@ -165,7 +165,7 @@ private fun DomainSelectionStep() {
     var selectedDomains by remember { mutableStateOf(setOf<String>()) }
 
     val domains = listOf(
-        "Circuits", "Robotics", "CS & IT", "Bio"
+        "Circuits", "Robotics", "CS & IT", "Mechanical & Civil"
     )
 
     Column(

@@ -24,7 +24,7 @@ sealed class Route(val route: String) {
     object AlgorithmDetails : Route("algorithm_details/{algorithmId}")
 
     // Visualizer Routes
-    object QuickSortVisualizer : Route("quick_sort_visualizer/{algorithmId}")
+    object ARVisualizer : Route("ar_visualizer/{algorithmId}")
     object AlgorithmComparison : Route("algorithm_comparison")
     object CodeSandbox : Route("code_sandbox/{algorithmId}")
     object CodeTracer : Route("code_tracer/{algorithmId}")

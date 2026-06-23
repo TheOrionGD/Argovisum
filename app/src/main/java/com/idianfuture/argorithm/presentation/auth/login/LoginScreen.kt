@@ -19,7 +19,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import com.idianfuture.argorithm.presentation.auth.AuthViewModel
 import com.idianfuture.argorithm.presentation.common.navigation.Route
 import com.idianfuture.argorithm.presentation.common.ui.ARgorithmButton
 import com.idianfuture.argorithm.presentation.common.ui.ARgorithmSecondaryButton
@@ -27,10 +29,14 @@ import com.idianfuture.argorithm.presentation.common.ui.ARgorithmTextField
 import com.idianfuture.argorithm.ui.theme.*
 
 @Composable
-fun LoginScreen(navController: NavHostController) {
+fun LoginScreen(
+    navController: NavHostController,
+    viewModel: AuthViewModel = hiltViewModel()
+) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var isLoading by remember { mutableStateOf(false) }
+    val isLoading by viewModel.isLoading.collectAsState()
+    val authError by viewModel.authError.collectAsState()
 
     Box(
         modifier = Modifier
@@ -133,17 +139,28 @@ fun LoginScreen(navController: NavHostController) {
                 }
             )
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Error Display
+            authError?.let { error ->
+                Text(
+                    text = error,
+                    fontSize = 12.sp,
+                    color = ErrorRed,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(vertical = 4.dp)
+                )
+            }
 
             // Login Button
             ARgorithmButton(
                 text = "Login",
                 onClick = {
                     if (email.isNotEmpty() && password.isNotEmpty()) {
-                        isLoading = true
-                        // Simulate API call
-                        navController.navigate(Route.Onboarding.route) {
-                            popUpTo(Route.Login.route) { inclusive = true }
+                        viewModel.login(email, password) {
+                            navController.navigate(Route.Onboarding.route) {
+                                popUpTo(Route.Login.route) { inclusive = true }
+                            }
                         }
                     }
                 },

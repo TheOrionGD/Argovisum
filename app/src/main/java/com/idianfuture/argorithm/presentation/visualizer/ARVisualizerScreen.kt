@@ -1,4 +1,4 @@
-package com.idianfuture.argorithm.presentation.visualizer.quick_sort
+package com.idianfuture.argorithm.presentation.visualizer
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
@@ -45,10 +45,17 @@ import io.github.sceneview.rememberModelLoader
 import io.github.sceneview.rememberMaterialLoader
 import io.github.sceneview.node.CubeNode
 import dev.romainguy.kotlin.math.Float3
+import android.graphics.BitmapFactory
+import com.google.ar.core.AugmentedImage
+import com.google.ar.core.AugmentedImageDatabase
+import com.google.ar.core.Config
+import com.google.ar.core.TrackingState
+import io.github.sceneview.ar.node.AnchorNode
+import com.google.ar.core.Anchor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun QuickSortVisualizerScreen(
+fun ARVisualizerScreen(
     navController: NavHostController,
     algorithmId: String? = "quick_sort",
     viewModel: AlgorithmViewModel = viewModel()
@@ -110,6 +117,21 @@ fun QuickSortVisualizerScreen(
                         )
                     }
                 },
+                actions = {
+                    Button(
+                        onClick = { navController.navigate("quiz_arena/$algorithmId") },
+                        colors = ButtonDefaults.buttonColors(containerColor = MagentaNeon),
+                        shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier.padding(end = 8.dp)
+                    ) {
+                        Text(
+                            text = "Quiz Arena",
+                            color = DarkBG,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp
+                        )
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = SurfaceDark)
             )
 
@@ -138,10 +160,10 @@ fun QuickSortVisualizerScreen(
                     ) {
                         AROverlayCard(title = "Formula Overlay") {
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                val worst = if (algorithmId == "bubble_sort") "O(n²)" else "O(n log n)"
+                                val worst = if (algorithmId == "bubble_sort" || algorithmId == "selection_sort") "O(n²)" else "O(n log n)"
                                 FormulaRow("Worst Case", worst)
-                                FormulaRow("Average Case", "O(n log n)")
-                                FormulaRow("Best Case", "O(n log n)")
+                                FormulaRow("Average Case", algo?.timeComplexityAverage ?: "O(n log n)")
+                                FormulaRow("Best Case", algo?.timeComplexityBest ?: "O(n log n)")
                             }
                         }
                     }
@@ -345,17 +367,30 @@ private fun Spatial3DGrid(
         )
     }
 
+    // Load bitmap from assets
+    val bitmap = remember(context) {
+        try {
+            context.assets.open("brand_logo.png").use { inputStream ->
+                BitmapFactory.decodeStream(inputStream)
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    var currentAnchor by remember { mutableStateOf<Anchor?>(null) }
+
     // Build the list of child nodes based on current stepData
     val count = stepData.array.size
     val spacing = 0.15f
     val startX = -(count - 1) * spacing / 2.0f
 
-    val nodes = remember(stepData, defaultMaterial, pivotMaterial, activeMaterial) {
+    val nodes = remember(stepData, defaultMaterial, pivotMaterial, activeMaterial, currentAnchor) {
         stepData.array.mapIndexed { idx, valItem ->
             val height = (valItem.toFloat() / 22f) * 0.4f + 0.05f
             val x = startX + idx * spacing
-            val y = height / 2f - 0.2f // position relative to center/camera height
-            val z = -1.2f // place 1.2m in front of camera
+            val z = if (currentAnchor != null) 0.0f else -1.2f
+            val y = if (currentAnchor != null) height / 2f else height / 2f - 0.2f
 
             val material = when {
                 idx == stepData.pivotIdx -> pivotMaterial
@@ -372,11 +407,40 @@ private fun Spatial3DGrid(
         }
     }
 
+    val sceneNodes = remember(currentAnchor, nodes) {
+        val anchor = currentAnchor
+        if (anchor != null) {
+            val anchorNode = AnchorNode(engine = engine, anchor = anchor)
+            nodes.forEach { anchorNode.addChildNode(it) }
+            listOf(anchorNode)
+        } else {
+            nodes
+        }
+    }
+
     ARScene(
         modifier = modifier,
         engine = engine,
         modelLoader = modelLoader,
-        childNodes = nodes
+        sessionConfiguration = { session, config ->
+            if (bitmap != null) {
+                val database = AugmentedImageDatabase(session)
+                database.addImage("brand_logo", bitmap)
+                config.augmentedImageDatabase = database
+            }
+        },
+        onSessionUpdated = { session, frame ->
+            if (currentAnchor == null) {
+                val updatedImages = frame.getUpdatedTrackables(AugmentedImage::class.java)
+                for (image in updatedImages) {
+                    if (image.trackingState == TrackingState.TRACKING && image.name == "brand_logo") {
+                        currentAnchor = image.createAnchor(image.centerPose)
+                        break
+                    }
+                }
+            }
+        },
+        childNodes = sceneNodes
     )
 }
 
@@ -451,4 +515,3 @@ private fun ShortcutCard(
         )
     }
 }
-

@@ -37,7 +37,7 @@ fun ProfileDomainsScreen(
     val domainList = listOf(
         DomainMetric("CS & IT", progressMap["CS & IT"] ?: 0.72f, "7/10 Mastered", PurpleNeon, "Algorithms, Data Structures"),
         DomainMetric("Circuits", progressMap["Circuits"] ?: 0.20f, "2/8 Mastered", CyanNeon, "Gates, Logic minimization"),
-        DomainMetric("Bio-Engineering", progressMap["Bio"] ?: 0.05f, "0/5 Mastered", LimeGreen, "Gene sequencing, Folding"),
+        DomainMetric("Mechanical & Civil", progressMap["Mechanical & Civil"] ?: 0.10f, "1/6 Mastered", LimeGreen, "Thermodynamics, Structural Analysis"),
         DomainMetric("Robotics", progressMap["Robotics"] ?: 0.45f, "2/5 Mastered", MagentaNeon, "Kinematics, Path planning")
     )
 

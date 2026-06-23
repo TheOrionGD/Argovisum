@@ -20,20 +20,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import com.idianfuture.argorithm.presentation.auth.AuthViewModel
 import com.idianfuture.argorithm.presentation.common.navigation.Route
 import com.idianfuture.argorithm.presentation.common.ui.ARgorithmButton
 import com.idianfuture.argorithm.presentation.common.ui.ARgorithmTextField
 import com.idianfuture.argorithm.ui.theme.*
 
 @Composable
-fun RegistrationScreen(navController: NavHostController) {
+fun RegistrationScreen(
+    navController: NavHostController,
+    viewModel: AuthViewModel = hiltViewModel()
+) {
     var fullName by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
     var agreeToTerms by remember { mutableStateOf(false) }
-    var isLoading by remember { mutableStateOf(false) }
+    val isLoading by viewModel.isLoading.collectAsState()
+    val authError by viewModel.authError.collectAsState()
     var passwordError by remember { mutableStateOf("") }
 
     Box(
@@ -227,7 +233,18 @@ fun RegistrationScreen(navController: NavHostController) {
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Error Display
+            authError?.let { error ->
+                Text(
+                    text = error,
+                    fontSize = 12.sp,
+                    color = ErrorRed,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(vertical = 4.dp)
+                )
+            }
 
             // Register Button
             ARgorithmButton(
@@ -236,9 +253,10 @@ fun RegistrationScreen(navController: NavHostController) {
                     if (fullName.isNotEmpty() && email.isNotEmpty() && 
                         password.isNotEmpty() && password == confirmPassword && 
                         agreeToTerms) {
-                        isLoading = true
-                        navController.navigate(Route.Onboarding.route) {
-                            popUpTo(Route.Registration.route) { inclusive = true }
+                        viewModel.register(fullName, email, password) {
+                            navController.navigate(Route.Onboarding.route) {
+                                popUpTo(Route.Registration.route) { inclusive = true }
+                            }
                         }
                     }
                 },

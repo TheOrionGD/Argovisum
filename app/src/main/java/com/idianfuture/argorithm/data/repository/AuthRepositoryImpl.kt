@@ -1,9 +1,12 @@
 package com.idianfuture.argorithm.data.repository
 
+import com.idianfuture.argorithm.data.local.TokenManager
 import com.idianfuture.argorithm.data.local.dao.UserDao
 import com.idianfuture.argorithm.data.local.entities.UserEntity
 import com.idianfuture.argorithm.data.remote.api.AuthApiService
+import com.idianfuture.argorithm.data.remote.api.UserApiService
 import com.idianfuture.argorithm.data.remote.dto.LoginRequest
+import com.idianfuture.argorithm.data.remote.dto.OnboardingRequest
 import com.idianfuture.argorithm.data.remote.dto.RegisterRequest
 import com.idianfuture.argorithm.domain.models.User
 import com.idianfuture.argorithm.domain.repository.AuthRepository
@@ -11,12 +14,15 @@ import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
     private val authApiService: AuthApiService,
-    private val userDao: UserDao
+    private val userApiService: UserApiService,
+    private val userDao: UserDao,
+    private val tokenManager: TokenManager
 ) : AuthRepository {
 
     override suspend fun login(email: String, password: String): Result<User> {
         return try {
             val response = authApiService.login(LoginRequest(email, password))
+            tokenManager.saveToken(response.token)
             val userEntity = UserEntity(
                 id = response.user.id,
                 username = response.user.username,
@@ -36,6 +42,7 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun register(username: String, email: String, password: String): Result<User> {
         return try {
             val response = authApiService.register(RegisterRequest(username, email, password))
+            tokenManager.saveToken(response.token)
             val userEntity = UserEntity(
                 id = response.user.id,
                 username = response.user.username,
@@ -53,6 +60,7 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     override suspend fun logout(): Result<Unit> {
+        tokenManager.clearToken()
         userDao.clearUser()
         return Result.success(Unit)
     }
@@ -63,12 +71,17 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     override suspend fun completeOnboarding(enrolledDomains: List<String>, dailyGoalMinutes: Int): Result<Unit> {
-        val user = userDao.getUser()
-        if (user != null) {
-            val updated = user.copy(enrolledDomains = enrolledDomains.joinToString(","))
-            userDao.insertUser(updated)
+        return try {
+            userApiService.completeOnboarding(OnboardingRequest(enrolledDomains, dailyGoalMinutes))
+            val user = userDao.getUser()
+            if (user != null) {
+                val updated = user.copy(enrolledDomains = enrolledDomains.joinToString(","))
+                userDao.insertUser(updated)
+            }
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
         }
-        return Result.success(Unit)
     }
 
     private fun mapEntityToUser(entity: UserEntity): User {

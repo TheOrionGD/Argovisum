@@ -26,7 +26,7 @@ fun FilterBottomSheet(
     var selectedDomain by remember { mutableStateOf("CS & IT") }
 
     val timeOptions = listOf("Weekly", "Monthly", "All-Time")
-    val domainOptions = listOf("CS & IT", "Robotics", "Circuits", "Bio")
+    val domainOptions = listOf("CS & IT", "Robotics", "Circuits", "Mechanical & Civil")
 
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,

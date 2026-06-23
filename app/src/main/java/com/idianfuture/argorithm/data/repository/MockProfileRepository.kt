@@ -37,7 +37,7 @@ class MockProfileRepository : ProfileRepository {
             "CS & IT" to 0.72f,
             "Robotics" to 0.45f,
             "Circuits" to 0.20f,
-            "Bio" to 0.05f
+            "Mechanical & Civil" to 0.10f
         )
     }
 }

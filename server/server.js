@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ path: './Android' });
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -31,7 +31,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI)
+mongoose.connect(process.env.MONGODB_URI, { dbName: process.env.MONGODB_NAME })
   .then(() => {
     console.log('✅ Connected to MongoDB');
     app.listen(PORT, () => {

@@ -20,16 +20,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import com.idianfuture.argorithm.presentation.auth.AuthViewModel
 import com.idianfuture.argorithm.presentation.common.navigation.Route
 import com.idianfuture.argorithm.presentation.common.ui.ARgorithmButton
 import com.idianfuture.argorithm.presentation.common.ui.ARgorithmProgressBar
 import com.idianfuture.argorithm.ui.theme.*
 
 @Composable
-fun OnboardingScreen(navController: NavHostController) {
+fun OnboardingScreen(
+    navController: NavHostController,
+    viewModel: AuthViewModel = hiltViewModel()
+) {
     var currentStep by remember { mutableStateOf(0) }
     val totalSteps = 3
+    var selectedDisciplines by remember { mutableStateOf(setOf<String>()) }
+    var selectedGoal by remember { mutableStateOf<String?>("Deep Understanding") }
 
     Box(
         modifier = Modifier
@@ -62,10 +69,25 @@ fun OnboardingScreen(navController: NavHostController) {
                     }
                 ) { step ->
                     when (step) {
-                        0 -> DisciplinesStep()
+                        0 -> DisciplinesStep(
+                            selectedDisciplines = selectedDisciplines,
+                            onDisciplineSelected = { discipline ->
+                                selectedDisciplines = if (selectedDisciplines.contains(discipline)) {
+                                    selectedDisciplines - discipline
+                                } else {
+                                    selectedDisciplines + discipline
+                                }
+                            }
+                        )
                         1 -> BadgesStep()
-                        2 -> GoalsStep()
-                        else -> DisciplinesStep()
+                        2 -> GoalsStep(
+                            selectedGoal = selectedGoal,
+                            onGoalSelected = { selectedGoal = it }
+                        )
+                        else -> DisciplinesStep(
+                            selectedDisciplines = selectedDisciplines,
+                            onDisciplineSelected = {}
+                        )
                     }
                 }
             }
@@ -77,8 +99,18 @@ fun OnboardingScreen(navController: NavHostController) {
                 onNext = { if (currentStep < totalSteps - 1) currentStep++ },
                 onPrevious = { if (currentStep > 0) currentStep-- },
                 onFinish = {
-                    navController.navigate(Route.Dashboard.route) {
-                        popUpTo(Route.Onboarding.route) { inclusive = true }
+                    viewModel.completeOnboarding(
+                        enrolledDomains = selectedDisciplines.toList(),
+                        dailyGoalMinutes = when (selectedGoal) {
+                            "Quick Mastery" -> 15
+                            "Deep Understanding" -> 30
+                            "Competitive Ranking" -> 60
+                            else -> 30
+                        }
+                    ) {
+                        navController.navigate(Route.Dashboard.route) {
+                            popUpTo(Route.Onboarding.route) { inclusive = true }
+                        }
                     }
                 }
             )
@@ -128,14 +160,16 @@ private fun OnboardingHeader(
 }
 
 @Composable
-private fun DisciplinesStep() {
+private fun DisciplinesStep(
+    selectedDisciplines: Set<String>,
+    onDisciplineSelected: (String) -> Unit
+) {
     val disciplines = listOf(
         Discipline("Circuits", "⚡", CyanNeon),
         Discipline("Robotics", "🤖", MagentaNeon),
         Discipline("CS & IT", "💻", PurpleNeon),
-        Discipline("Bio", "🧬", LimeGreen)
+        Discipline("Mechanical & Civil", "⚙️", LimeGreen)
     )
-    var selectedDisciplines by remember { mutableStateOf(setOf<String>()) }
 
     Column(
         modifier = Modifier
@@ -156,13 +190,7 @@ private fun DisciplinesStep() {
             DisciplineCard(
                 discipline = discipline,
                 isSelected = selectedDisciplines.contains(discipline.name),
-                onSelect = {
-                    selectedDisciplines = if (selectedDisciplines.contains(discipline.name)) {
-                        selectedDisciplines - discipline.name
-                    } else {
-                        selectedDisciplines + discipline.name
-                    }
-                },
+                onSelect = { onDisciplineSelected(discipline.name) },
                 modifier = Modifier.padding(vertical = 8.dp)
             )
         }
@@ -211,9 +239,10 @@ private fun BadgesStep() {
 }
 
 @Composable
-private fun GoalsStep() {
-    var selectedGoal by remember { mutableStateOf<String?>(null) }
-
+private fun GoalsStep(
+    selectedGoal: String?,
+    onGoalSelected: (String) -> Unit
+) {
     val goals = listOf(
         "Quick Mastery",
         "Deep Understanding",
@@ -239,7 +268,7 @@ private fun GoalsStep() {
             GoalOption(
                 goal = goal,
                 isSelected = selectedGoal == goal,
-                onSelect = { selectedGoal = goal },
+                onSelect = { onGoalSelected(goal) },
                 modifier = Modifier.padding(vertical = 12.dp)
             )
         }

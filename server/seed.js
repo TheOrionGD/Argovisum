@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ path: './Android' });
 const mongoose = require('mongoose');
 const Algorithm = require('./models/Algorithm');
 const Quiz = require('./models/Quiz');
@@ -147,7 +147,7 @@ const badges = [
 
 async function seed() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI);
+    await mongoose.connect(process.env.MONGODB_URI, { dbName: process.env.MONGODB_NAME });
     console.log('✅ Connected to MongoDB for seeding...');
 
     await Algorithm.deleteMany({});

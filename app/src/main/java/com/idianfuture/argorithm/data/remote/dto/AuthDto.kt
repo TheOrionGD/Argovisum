@@ -27,3 +27,12 @@ data class UserDto(
     val level: Int,
     val enrolledDomains: List<String>
 )
+
+data class OnboardingRequest(
+    val enrolledDomains: List<String>,
+    val dailyGoalMinutes: Int
+)
+
+data class OnboardingResponse(
+    val success: Boolean
+)

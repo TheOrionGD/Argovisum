@@ -215,11 +215,24 @@ Confirm all 10 rules understood before we begin.
 - **AR Rendering Engine**: Native `ARScene` and `Scene` rendering integration complete.
 - **DI & Network Layers**: Constructor-injected ViewModels bound to Room DAOs and Retrofit services.
 - **Node.js Express Server**: Local server connected, routes initialized.
-
+ 
 ### Database Schema Mappings
 - `UserDao` caches local user parameters.
 - `BadgeDao` maintains all unlocked achievements.
 - `SessionDao` saves algorithm visual progress.
+
+---
+
+## 👥 Development Team & Credits
+
+ARgorithm is built with passion by **Team IDIAN FUTURE**:
+
+*   **Godfrey** - Lead AR Systems Architect & ARCore Engineer
+*   **Nandini** - AR Product Manager & Technical Producer
+*   **Grish** - Hybrid Developer & Native Graphics Engineer
+*   **Rexcia** - Lead AR Interaction & UI/UX Designer
+*   **Sachin** - 3D Graphics Developer & Technical Artist
+*   **Manasha** - AR Quality Assurance Lead & Technical Writer
 
 ---
 
