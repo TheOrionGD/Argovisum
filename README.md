@@ -37,7 +37,7 @@
 In traditional computer science curricula, algorithm execution is typically taught using static chalkboards, two-dimensional diagrams, or textual pseudocode. This abstract, non-tactile instructional methodology often creates a cognitive barrier for learners trying to construct mental models of dynamic, multi-dimensional structures. We built ARgorithm to tear down this barrier. Our vision was to render data structures as physical, interactive three-dimensional models positioned within the user's actual room. By enabling students to walk around, scale, step through, and physically probe dynamic data structures like a Quick Sort tree or a Dijkstra grid, we transform abstract computing concepts into an intuitive, physical experience.
 
 ### Who We Are
-ARgorithm is designed, engineered, and maintained by **Team IDIAN FUTURE** in collaboration with the **KRCT XR Innovation Centre**, operating under the aegis of the **Center for Student Affairs** at K. Ramakrishnan College of Technology. 
+ARgorithm is designed, engineered, and maintained by **Team XRADIAN FUTURE** in collaboration with the **KRCT XR Innovation Centre**, operating under the aegis of the **Center for Student Affairs** at K. Ramakrishnan College of Technology. 
 
 The initiative is directed and supported by our leadership team:
 *   **Faculty Head & Executive Director**: Dr. S. Saravanan
@@ -50,7 +50,7 @@ The administrative and strategic operations of the **XR Club** are led by our st
 *   **Secretary**: REXCIA
 *   **Treasurer**: MANASHA SHREE
 
-The technical implementation of the ARgorithm ecosystem is built with passion by **Team IDIAN FUTURE**:
+The technical implementation of the ARgorithm ecosystem is built with passion by **Team XRADIAN FUTURE**:
 *   **Godfrey** — Lead AR Systems Architect & ARCore Engineer
 *   **Nandini** — AR Product Manager & Technical Producer
 *   **Grish** — Hybrid Developer & Native Graphics Engineer
@@ -104,7 +104,7 @@ While the prototype successfully rendered 3D sorting bars, the team recognized t
 
 #### 7. Pivot to Native Android Studio & Final Deployment (February – May 2026)
 In February 2026, Godfrey pivoted the team's technical stack. We shifted from Unity/C# to native development inside **Android Studio utilizing Kotlin** and **Jetpack Compose**. This native architecture enabled a lightweight app footprint, smooth 60FPS UI rendering decoupled from background algorithm runs, and robust Room SQLite data persistence.
-On **May 30, 2026**—the one-year anniversary of the XR Innovation Centre's inauguration—Team IDIAN FUTURE compiled and successfully deployed the final production-ready native ARgorithm application using Android Studio.
+On **May 30, 2026**—the one-year anniversary of the XR Innovation Centre's inauguration—Team XRADIAN FUTURE compiled and successfully deployed the final production-ready native ARgorithm application using Android Studio.
 
 #### 8. Project Consolidation (June 23, 2026)
 As of **June 23, 2026**, the system operates on a clean, multi-layered architecture featuring local Room DB caches, Kotlin Flow dispatchers, Google's Sceneview/Filament rendering viewport, and Node.js REST APIs synced with MongoDB Atlas.
@@ -140,7 +140,7 @@ Designing this system provided deep insights into real-time rendering constraint
 *   **Automated AI Explanations**: Integrating Gemini API to provide verbal explanations of sorting anomalies, pivot selections, or pathfinding routes directly within the spatial environment.
 
 ### Developer Message
-> "Technology is at its best when it makes the invisible, visible. ARgorithm is our contribution to a future where learning is not just about reading code, but about walking through it, interacting with it, and understanding it as a dynamic physical structure." — *Team IDIAN FUTURE*
+> "Technology is at its best when it makes the invisible, visible. ARgorithm is our contribution to a future where learning is not just about reading code, but about walking through it, interacting with it, and understanding it as a dynamic physical structure." — *Team XRADIAN FUTURE*
 
 ---
 
@@ -276,7 +276,7 @@ o:/ARgorithm/
 ├── app/
 │   ├── src/
 │   │   ├── main/
-│   │   │   ├── java/com/idianfuture/argorithm/
+│   │   │   ├── java/com/XRADIANfuture/argorithm/
 │   │   │   │   ├── data/
 │   │   │   │   │   ├── local/              # Room SQLite framework integration
 │   │   │   │   │   │   ├── dao/            # Room DAOs (UserDao, SessionDao, BadgeDao)
@@ -698,7 +698,7 @@ const badgeSchema = new mongoose.Schema({
 ### 7.2 Room SQLite Database Schema (Kotlin Entities)
 
 ```kotlin
-// Local User Cache Table (app/src/main/java/com/idianfuture/argorithm/data/local/entities/UserEntity.kt)
+// Local User Cache Table (app/src/main/java/com/XRADIANfuture/argorithm/data/local/entities/UserEntity.kt)
 @Entity(tableName = "users")
 data class UserEntity(
     @PrimaryKey val id: String,
@@ -710,7 +710,7 @@ data class UserEntity(
     val dailyGoalMinutes: Int
 )
 
-// Local Session Cache Table (app/src/main/java/com/idianfuture/argorithm/data/local/entities/SessionEntity.kt)
+// Local Session Cache Table (app/src/main/java/com/XRADIANfuture/argorithm/data/local/entities/SessionEntity.kt)
 @Entity(tableName = "sessions")
 data class SessionEntity(
     @PrimaryKey(autoGenerate = true) val localId: Long = 0,
@@ -1018,7 +1018,7 @@ class AlgorithmViewModel @Inject constructor(
 ## 14. Licensing & Acknowledgments
 
 ### 14.1 Acknowledgments
-Team IDIAN FUTURE and the XR Club extend their sincere gratitude to:
+Team XRADIAN FUTURE and the XR Club extend their sincere gratitude to:
 *   **Dr. S. Saravanan** (Faculty Head, KRCT XR Innovation Centre) for providing continuous leadership and project resources.
 *   **Dr. R. Jaiganesh** & **Mrs. R. Jasmine** for their technical guidance, engineering reviews, and encouragement.
 *   **The KRCT Management & Center for Student Affairs** for establishing a state-of-the-art space for spatial computing research.
