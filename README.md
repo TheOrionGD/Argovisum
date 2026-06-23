@@ -14,6 +14,7 @@
 
 
 **Bridging the gap between abstract computer science logic and physical reality.**
+**🔭 Augmented Reality algorithm visualizer — walk through sorting, searching & graph algorithms as interactive 3D structures in your physical space. Built with Kotlin, Jetpack Compose, ARCore/Sceneview, Node.js & MongoDB.**
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9.22-blue.svg?style=for-the-badge&logo=kotlin)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Jetpack_Compose-Material_3-4285F4?style=for-the-badge&logo=android)](https://developer.android.com/jetpack/compose)
