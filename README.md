@@ -180,20 +180,20 @@ The application is structured according to clean architecture guidelines to deco
 
 ```mermaid
 graph TD
-    subgraph Presentation Layer (Mobile App)
+    subgraph PL["Presentation Layer (Mobile App)"]
         ComposeUI[Jetpack Compose HUD & Layout]
         AlgoVM[AlgorithmViewModel]
         ARView[AR Visualizer Viewport]
         SceneNode[Sceneview Node Graph]
     end
 
-    subgraph Domain Layer (Mobile App)
+    subgraph DL["Domain Layer (Mobile App)"]
         GetStepsUC[GetSimulationStepsUseCase]
         GetAlgoUC[GetAlgorithmsUseCase]
         DomainModels[Pure Kotlin Models: VisualStep, User, Quiz]
     end
 
-    subgraph Data Layer (Mobile App)
+    subgraph DAL["Data Layer (Mobile App)"]
         MainRepo[AlgorithmRepositoryImpl]
         LocalRoom[Room AppDatabase]
         RetrofitClient[Retrofit Remote API Service]
@@ -1021,26 +1021,4 @@ Team IDIAN FUTURE and the XR Club extend their sincere gratitude to:
 ### 14.2 License
 ARgorithm is released under the **MIT License**.
 
-```text
-MIT License
-
-Copyright (c) 2025-2026 Team IDIAN FUTURE
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+---
