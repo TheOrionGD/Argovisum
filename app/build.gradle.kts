@@ -15,11 +15,11 @@ if (localPropsFile.exists()) {
 val backendUrl = localProps.getProperty("BACKEND_BASE_URL") ?: "\"http://10.0.2.2:5000/\""
 
 android {
-    namespace = "com.idianfuture.argorithm"
+    namespace = "com.idianfuture.argovisum"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.idianfuture.argorithm"
+        applicationId = "com.idianfuture.argovisum"
         minSdk = 25
         targetSdk = 37
         versionCode = 1

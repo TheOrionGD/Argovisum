@@ -15,8 +15,8 @@
 -dontwarn retrofit2.**
 -keep class retrofit2.** { *; }
 -keep class com.google.gson.** { *; }
--keep class com.idianfuture.argorithm.data.remote.models.** { *; }
--keep class com.idianfuture.argorithm.domain.models.** { *; }
+-keep class com.idianfuture.argovisum.data.remote.models.** { *; }
+-keep class com.idianfuture.argovisum.domain.models.** { *; }
 
 # Navigation Compose
 -keepnames class * extends androidx.navigation.NavArgs

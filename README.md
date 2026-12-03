@@ -1,4 +1,4 @@
-# ARgorithm — Augmented Reality Algorithm Visualizer
+# Argovisum — Augmented Reality Algorithm Visualizer
 
 <div align="center">
 
@@ -23,8 +23,8 @@
 [![NodeJS](https://img.shields.io/badge/Node.js-18.x-339933?style=for-the-badge&logo=nodedotjs)](https://nodejs.org)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas_Cloud-47A248?style=for-the-badge&logo=mongodb)](https://www.mongodb.com/atlas/database)
 [![JWT](https://img.shields.io/badge/JWT-Protected-000000?style=for-the-badge&logo=jsonwebtokens)](https://jwt.io)
-[![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render)](https://argorithm-backend.onrender.com)
-[![Release](https://img.shields.io/badge/Release-v7.0.3-red?style=for-the-badge&logo=github)](https://github.com/TheOrionGD/ARgorithm-LearningSuite/releases/tag/v7.0.3)
+[![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render)](https://argovisum-backend.onrender.com)
+[![Release](https://img.shields.io/badge/Release-v7.0.3-red?style=for-the-badge&logo=github)](https://github.com/TheOrionGD/Argovisum/releases/tag/v7.0.3)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 </div>
@@ -34,10 +34,10 @@
 ## 📖 Developer Story
 
 ### Why We Built It
-In traditional computer science curricula, algorithm execution is typically taught using static chalkboards, two-dimensional diagrams, or textual pseudocode. This abstract, non-tactile instructional methodology often creates a cognitive barrier for learners trying to construct mental models of dynamic, multi-dimensional structures. We built ARgorithm to tear down this barrier. Our vision was to render data structures as physical, interactive three-dimensional models positioned within the user's actual room. By enabling students to walk around, scale, step through, and physically probe dynamic data structures like a Quick Sort tree or a Dijkstra grid, we transform abstract computing concepts into an intuitive, physical experience.
+In traditional computer science curricula, algorithm execution is typically taught using static chalkboards, two-dimensional diagrams, or textual pseudocode. This abstract, non-tactile instructional methodology often creates a cognitive barrier for learners trying to construct mental models of dynamic, multi-dimensional structures. We built Argovisum to tear down this barrier. Our vision was to render data structures as physical, interactive three-dimensional models positioned within the user's actual room. By enabling students to walk around, scale, step through, and physically probe dynamic data structures like a Quick Sort tree or a Dijkstra grid, we transform abstract computing concepts into an intuitive, physical experience.
 
 ### Who We Are
-ARgorithm is designed, engineered, and maintained by **Team XRADIAN FUTURE** in collaboration with the **KRCT XR Innovation Centre**, operating under the aegis of the **Center for Student Affairs** at K. Ramakrishnan College of Technology. 
+Argovisum is designed, engineered, and maintained by **Team XRADIAN FUTURE** in collaboration with the **KRCT XR Innovation Centre**, operating under the aegis of the **Center for Student Affairs** at K. Ramakrishnan College of Technology. 
 
 The initiative is directed and supported by our leadership team:
 *   **Faculty Head & Executive Director**: Dr. S. Saravanan
@@ -50,7 +50,7 @@ The administrative and strategic operations of the **XR Club** are led by our st
 *   **Secretary**: REXCIA
 *   **Treasurer**: MANASHA SHREE
 
-The technical implementation of the ARgorithm ecosystem is built with passion by **Team XRADIAN FUTURE**:
+The technical implementation of the Argovisum ecosystem is built with passion by **Team XRADIAN FUTURE**:
 *   **Godfrey** — Lead AR Systems Architect & ARCore Engineer
 *   **Nandini** — AR Product Manager & Technical Producer
 *   **Grish** — Hybrid Developer & Native Graphics Engineer
@@ -61,7 +61,7 @@ The technical implementation of the ARgorithm ecosystem is built with passion by
 ### Chronological Development Timeline & Story
 
 #### 1. The Catalyst & Inauguration (May 30, 2025)
-The blueprint for the ARgorithm project was laid on **May 30, 2025**, when the Center for Student Affairs inaugurated the **KRCT XR Innovation Centre** at the Seminar Hall, located in the C-Block of K. Ramakrishnan College of Technology (KSCT/KRCT) near Samayapuram, Trichy. 
+The blueprint for the Argovisum project was laid on **May 30, 2025**, when the Center for Student Affairs inaugurated the **KRCT XR Innovation Centre** at the Seminar Hall, located in the C-Block of K. Ramakrishnan College of Technology (KSCT/KRCT) near Samayapuram, Trichy. 
 The inauguration took place under the motto *"Empowering Minds with Augmented & Virtual Reality"*, led by our Executive Director and Faculty Head **Dr. S. Saravanan**. 
 The ceremony was graced by Chief Guest **Mr. ANUMUKONDA RAMESH** (Global Engagement Manager (GEM), XTIC - Experimental Technology Innovation Centre, IIT Madras) along with several spatial computing pioneers. 
 During this ceremony, the student officers were officially appointed: **Nandhini** as President, **Godfrey** as Vice President, **Rexcia** as Secretary, and **Manasha Shree** as Treasurer.
@@ -104,7 +104,7 @@ While the prototype successfully rendered 3D sorting bars, the team recognized t
 
 #### 7. Pivot to Native Android Studio & Final Deployment (February – May 2026)
 In February 2026, Godfrey pivoted the team's technical stack. We shifted from Unity/C# to native development inside **Android Studio utilizing Kotlin** and **Jetpack Compose**. This native architecture enabled a lightweight app footprint, smooth 60FPS UI rendering decoupled from background algorithm runs, and robust Room SQLite data persistence.
-On **May 30, 2026**—the one-year anniversary of the XR Innovation Centre's inauguration—Team XRADIAN FUTURE compiled and successfully deployed the final production-ready native ARgorithm application using Android Studio.
+On **May 30, 2026**—the one-year anniversary of the XR Innovation Centre's inauguration—Team XRADIAN FUTURE compiled and successfully deployed the final production-ready native Argovisum application using Android Studio.
 
 #### 8. Project Consolidation (June 23, 2026)
 As of **June 23, 2026**, the system operates on a clean, multi-layered architecture featuring local Room DB caches, Kotlin Flow dispatchers, Google's Sceneview/Filament rendering viewport, and Node.js REST APIs synced with MongoDB Atlas.
@@ -117,7 +117,7 @@ As of **June 23, 2026**, the system operates on a clean, multi-layered architect
 *   **PBR Shading on Mobile GPUs**: Optimizing Filament's Physically Based Rendering (PBR) engine to represent sorting elements with dynamic color states on older, hardware-constrained devices.
 
 ### How We Built It
-The ARgorithm ecosystem is built on a clean, multi-layered architecture:
+The Argovisum ecosystem is built on a clean, multi-layered architecture:
 *   **Mobile Client**: A native Android application written in **Kotlin**, using **Jetpack Compose** for modular UI development and **Dagger Hilt** for dependency injection. 
 *   **AR Interface**: Developed using **Sceneview AR**, an abstraction layer over Google's Filament renderer, allowing us to implement real-time shadows, reflections, and dynamic mesh modification.
 *   **API Service**: An Express.js backend running on Node.js, utilizing MongoDB Atlas for cloud persistence, providing JWT-secured RESTful routes for authentication, user profiling, leaderboard statistics, and quizzes.
@@ -140,7 +140,7 @@ Designing this system provided deep insights into real-time rendering constraint
 *   **Automated AI Explanations**: Integrating Gemini API to provide verbal explanations of sorting anomalies, pivot selections, or pathfinding routes directly within the spatial environment.
 
 ### Developer Message
-> "Technology is at its best when it makes the invisible, visible. ARgorithm is our contribution to a future where learning is not just about reading code, but about walking through it, interacting with it, and understanding it as a dynamic physical structure." — *Team XRADIAN FUTURE*
+> "Technology is at its best when it makes the invisible, visible. Argovisum is our contribution to a future where learning is not just about reading code, but about walking through it, interacting with it, and understanding it as a dynamic physical structure." — *Team XRADIAN FUTURE*
 
 ---
 
@@ -165,7 +165,7 @@ Designing this system provided deep insights into real-time rendering constraint
 
 ## 1. Executive Summary
 
-ARgorithm is a production-ready Mixed Reality learning system designed to visualize complex computer science algorithms. The system contains three primary layers:
+Argovisum is a production-ready Mixed Reality learning system designed to visualize complex computer science algorithms. The system contains three primary layers:
 1.  **Android Client Application**: A native application built with Jetpack Compose, Dagger Hilt, Coroutines, Room DB, and Sceneview AR. It handles motion tracking, spatial anchoring, touch interactions, and real-time rendering.
 2.  **API Server**: A Node.js and Express backend that manages user authentication, global leaderboards, learning sessions, profile tracking, and algorithm metadata.
 3.  **Database Cluster**: Dual-tier storage featuring local SQLite (via Room) for offline accessibility and MongoDB Atlas for central cloud-based user metrics tracking.
@@ -272,11 +272,11 @@ sequenceDiagram
 The repository contains three primary workspaces: the Android client app (`app`), the backend web server (`server`), and the shared codebase configuration (`shared`).
 
 ```text
-o:/ARgorithm/
+o:/Argovisum/
 ├── app/
 │   ├── src/
 │   │   ├── main/
-│   │   │   ├── java/com/XRADIANfuture/argorithm/
+│   │   │   ├── java/com/XRADIANfuture/argovisum/
 │   │   │   │   ├── data/
 │   │   │   │   │   ├── local/              # Room SQLite framework integration
 │   │   │   │   │   │   ├── dao/            # Room DAOs (UserDao, SessionDao, BadgeDao)
@@ -451,7 +451,7 @@ private fun runQuickSort(input: List<Int>): List<VisualStep> {
 
 The Node.js Express server is deployed on **Render** and exposes RESTful routes for state management and user authentication.
 
-**Production API Endpoint**: `https://argorithm-backend.onrender.com`
+**Production API Endpoint**: `https://argovisum-backend.onrender.com`
 
 ### 6.1 Authentication Pipeline
 
@@ -698,7 +698,7 @@ const badgeSchema = new mongoose.Schema({
 ### 7.2 Room SQLite Database Schema (Kotlin Entities)
 
 ```kotlin
-// Local User Cache Table (app/src/main/java/com/XRADIANfuture/argorithm/data/local/entities/UserEntity.kt)
+// Local User Cache Table (app/src/main/java/com/XRADIANfuture/argovisum/data/local/entities/UserEntity.kt)
 @Entity(tableName = "users")
 data class UserEntity(
     @PrimaryKey val id: String,
@@ -710,7 +710,7 @@ data class UserEntity(
     val dailyGoalMinutes: Int
 )
 
-// Local Session Cache Table (app/src/main/java/com/XRADIANfuture/argorithm/data/local/entities/SessionEntity.kt)
+// Local Session Cache Table (app/src/main/java/com/XRADIANfuture/argovisum/data/local/entities/SessionEntity.kt)
 @Entity(tableName = "sessions")
 data class SessionEntity(
     @PrimaryKey(autoGenerate = true) val localId: Long = 0,
@@ -805,7 +805,7 @@ Ensure the target development environments match these platform releases:
 3.  Configure API connectivity inside `local.properties`:
     ```properties
     # Production backend URL
-    api.baseUrl="https://argorithm-backend.onrender.com/api/"
+    api.baseUrl="https://argovisum-backend.onrender.com/api/"
     
     # Or for local development mapping (Android Emulator)
     # api.baseUrl="http://10.0.2.2:5000/api/"
@@ -817,8 +817,8 @@ Ensure the target development environments match these platform releases:
 1.  Configure the environment configuration properties in `/server/Android`:
     ```ini
     PORT=5000
-    MONGODB_URI=mongodb+srv://admin:<password>@cluster0.argorithm.mongodb.net/
-    MONGODB_NAME=argorithm_prod
+    MONGODB_URI=mongodb+srv://admin:<password>@cluster0.argovisum.mongodb.net/
+    MONGODB_NAME=argovisum_prod
     JWT_SECRET=super_secret_cryptographic_signing_key_9988
     ```
 2.  Install platform dependencies:
@@ -874,8 +874,8 @@ services:
       - "5000:5000"
     environment:
       - PORT=5000
-      - MONGODB_URI=mongodb+srv://admin:${DB_PASS}@cluster0.argorithm.mongodb.net/
-      - MONGODB_NAME=argorithm_prod
+      - MONGODB_URI=mongodb+srv://admin:${DB_PASS}@cluster0.argovisum.mongodb.net/
+      - MONGODB_NAME=argovisum_prod
       - JWT_SECRET=${JWT_SIGNING_KEY}
     restart: always
     logging:
@@ -889,7 +889,7 @@ services:
 ```nginx
 server {
     listen 80;
-    server_name api.argorithm.krct.edu;
+    server_name api.argovisum.krct.edu;
 
     location / {
         proxy_pass http://localhost:5000;
@@ -946,7 +946,7 @@ Execute Android system-level instrumented UI tests:
 ## 11. Security, Privacy & Compliance Controls
 
 ### 11.1 Zero-Storage Vision Processing Policy
-ARgorithm requests system access to `android.permission.CAMERA` exclusively for ARCore's feature-point mapping and spatial coordinate anchoring.
+Argovisum requests system access to `android.permission.CAMERA` exclusively for ARCore's feature-point mapping and spatial coordinate anchoring.
 *   **Local Execution**: Camera frames are processed strictly inside volatile device memory on the local device via ARCore system service frameworks.
 *   **Zero External Transmission**: Raw image data or spatial point maps are never stored locally or transmitted to external servers. Only anonymous telemetry values (such as feature point density) are processed for coordinate alignment.
 
@@ -962,7 +962,7 @@ ARgorithm requests system access to `android.permission.CAMERA` exclusively for 
 
 ## 12. Performance & Scalability Considerations
 
-AR processing requires significant device resources. ARgorithm uses several optimization strategies to maintain smooth performance:
+AR processing requires significant device resources. Argovisum uses several optimization strategies to maintain smooth performance:
 
 ### 12.1 Dynamic Filament Lifecycle Management
 *   **Garbage Collection Tuning**: In standard rendering runs, generating garbage collections can cause dropped frames. To avoid memory spikes, `CubeNode` instances are recycled across visualization steps. When values update, the visualizer adjusts the scale values of the existing mesh rather than destroying and recreating objects.
@@ -1027,6 +1027,6 @@ Team XRADIAN FUTURE and the XR Club extend their sincere gratitude to:
 ---
 
 ### 14.2 License
-ARgorithm is released under the **MIT License**.
+Argovisum is released under the **MIT License**.
 
 ---

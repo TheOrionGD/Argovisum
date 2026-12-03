@@ -7,7 +7,7 @@
     <uses-feature android:name="android.hardware.camera.ar" android:required="false" />
 
     <application
-        android:name=".ARgorithmApp"
+        android:name=".ArgovisumApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -15,12 +15,12 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.ARgorithm">
+        android:theme="@style/Theme.Argovisum">
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.ARgorithm"
+            android:theme="@style/Theme.Argovisum"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

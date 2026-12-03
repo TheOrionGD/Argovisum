@@ -1,7 +1,7 @@
 {
-  "name": "argorithm-server",
+  "name": "argovisum-server",
   "version": "1.0.0",
-  "description": "ARgorithm Backend API Server",
+  "description": "Argovisum Backend API Server",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

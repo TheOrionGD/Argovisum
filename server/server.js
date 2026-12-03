@@ -27,7 +27,7 @@ app.use('/api/leaderboard', leaderboardRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'ARgorithm server running' });
+  res.json({ status: 'ok', message: 'Argovisum server running' });
 });
 
 // Connect to MongoDB
@@ -35,7 +35,7 @@ mongoose.connect(process.env.MONGODB_URI, { dbName: process.env.MONGODB_NAME })
   .then(() => {
     console.log('✅ Connected to MongoDB');
     app.listen(PORT, () => {
-      console.log(`🚀 ARgorithm server running on port ${PORT}`);
+      console.log(`🚀 Argovisum server running on port ${PORT}`);
     });
   })
   .catch((err) => {

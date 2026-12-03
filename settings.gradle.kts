@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ARgorithm"
+rootProject.name = "Argovisum"
 include(":app")
 include(":shared")
